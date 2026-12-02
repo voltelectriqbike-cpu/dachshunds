@@ -49,7 +49,7 @@ export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
             Fifteen Years of Ethical Breeding in the United States
           </h2>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
-            Von Heritage Dachshunds was established with a singular mission: to safeguard the classical German Dachshund standard while elevating health screening, temperament, and lifetime adopter partnership to the highest standard in America.
+            Royal Crown Dachshunds was established with a singular mission: to safeguard the classical German Dachshund standard while elevating health screening, temperament, and lifetime adopter partnership to the highest standard in America.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
           <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-[#E0D3C1] shadow-lg aspect-[16/10] bg-[#FAF8F5]">
             <Image
               src="/images/estate.jpg"
-              alt="Von Heritage Dachshund Estate in Texas Hill Country"
+              alt="Royal Crown Dachshund Estate in Texas Hill Country"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"

@@ -620,7 +620,7 @@ export default function ReservationPortal({
                     className="mt-0.5 rounded border-[#D8CEBE] text-[#2D1B11] focus:ring-[#8B4513]"
                   />
                   <span className="text-xs font-semibold text-[#2D1B11]">
-                    I agree to the Von Heritage adoption terms, spay/neuter companion covenant, and 10-year warranty conditions.
+                    I agree to the Royal Crown adoption terms, spay/neuter companion covenant, and 10-year warranty conditions.
                   </span>
                 </label>
               </div>
@@ -706,7 +706,7 @@ export default function ReservationPortal({
               {/* Receipt Voucher Box */}
               <div className="max-w-md mx-auto p-5 bg-white border border-[#E0D3C1] rounded-xl text-left text-xs space-y-3 shadow-xs">
                 <div className="flex justify-between border-b border-[#F2ECE3] pb-2 font-serif font-bold text-sm text-[#2D1B11]">
-                  <span>Von Heritage Dachshunds</span>
+                  <span>Royal Crown Dachshunds</span>
                   <span>Deposit Receipt</span>
                 </div>
                 <div className="flex justify-between text-[#6B5A4E]">

@@ -58,7 +58,7 @@ export const PUPPIES_DATA: Puppy[] = [
       '/images/estate.jpg',
     ],
     estimatedWeight: '10.5 lbs',
-    sire: 'GCH CH Von Heritage Baron von Stauffen',
+    sire: 'GCH CH Royal Crown Baron von Stauffen',
     dam: 'CH Duchess Rosalind of Hill Country',
     microchip: '985141004829103',
     akcRegistered: true,
@@ -95,7 +95,7 @@ export const PUPPIES_DATA: Puppy[] = [
     ],
     estimatedWeight: '9.8 lbs',
     sire: 'UK Import CH Golden Meadow Sovereign',
-    dam: 'Lady Genevieve of Von Heritage',
+    dam: 'Lady Genevieve of Royal Crown',
     microchip: '985141004829108',
     akcRegistered: true,
     healthClearances: {
@@ -131,7 +131,7 @@ export const PUPPIES_DATA: Puppy[] = [
     ],
     estimatedWeight: '11.0 lbs',
     sire: 'CH Blue Ridge Starlight Symphony',
-    dam: 'Von Heritage Greta Garbo',
+    dam: 'Royal Crown Greta Garbo',
     microchip: '985141004829112',
     akcRegistered: true,
     healthClearances: {
@@ -198,7 +198,7 @@ export const PUPPIES_DATA: Puppy[] = [
     image: '/images/hero.jpg',
     galleryImages: ['/images/hero.jpg', '/images/dapple.jpg'],
     estimatedWeight: '10.0 lbs',
-    sire: 'GCH CH Von Heritage Baron von Stauffen',
+    sire: 'GCH CH Royal Crown Baron von Stauffen',
     dam: 'Princess Mia of Fredericksburg',
     microchip: '985141004829124',
     akcRegistered: true,
@@ -230,7 +230,7 @@ export const PUPPIES_DATA: Puppy[] = [
     image: '/images/longhair.jpg',
     galleryImages: ['/images/longhair.jpg', '/images/hero.jpg'],
     estimatedWeight: '19.5 lbs',
-    sire: 'CH Heritage Red Monarch of Texas',
+    sire: 'CH Royal Crown Red Monarch of Texas',
     dam: 'Countess Fiona von Bayern',
     microchip: '985141004829130',
     akcRegistered: true,
@@ -318,7 +318,7 @@ export const TESTIMONIALS: Testimonial[] = [
     yearAdopted: '2025',
     rating: 5,
     quote:
-      'We researched Dachshund breeders nationwide for 8 months before selecting Von Heritage. The level of transparency, genetic testing, and Early Neurological Stimulation is unmatched. When Archie arrived, he slept through his first night without crying once. Our family vet said his spine structure and patellas are the best she has ever inspected.',
+      'We researched Dachshund breeders nationwide for 8 months before selecting Royal Crown. The level of transparency, genetic testing, and Early Neurological Stimulation is unmatched. When Archie arrived, he slept through his first night without crying once. Our family vet said his spine structure and patellas are the best she has ever inspected.',
     veterinarianNote: 'Verified by Dr. H. Meyer, DVM, Hill Country Veterinary',
   },
   {
@@ -341,7 +341,7 @@ export const TESTIMONIALS: Testimonial[] = [
     yearAdopted: '2026',
     rating: 5,
     quote:
-      'Von Heritage is what all dog breeding should aspire to be. Humane, spacious acreage, zero kennels, and a genuine lifelong bond with their families. The 10-year genetic guarantee gave us complete peace of mind. Finley is the heartbeat of our home.',
+      'Royal Crown is what all dog breeding should aspire to be. Humane, spacious acreage, zero kennels, and a genuine lifelong bond with their families. The 10-year genetic guarantee gave us complete peace of mind. Finley is the heartbeat of our home.',
   },
 ];
 

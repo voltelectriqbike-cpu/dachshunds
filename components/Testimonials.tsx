@@ -18,7 +18,7 @@ export default function Testimonials() {
             Cherished Companions in Homes Across America
           </h2>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
-            Read firsthand accounts from physicians, attorneys, military officers, and devoted dog parents who welcomed a Von Heritage Dachshund into their lives.
+            Read firsthand accounts from physicians, attorneys, military officers, and devoted dog parents who welcomed a Royal Crown Dachshund into their lives.
           </p>
         </div>
 

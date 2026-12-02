@@ -67,7 +67,7 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
 
   const kitItems = [
     'Official AKC Registration Certificate & Pedigree Tree',
-    'Custom Von Heritage scent blanket with mother & siblings’ scent',
+    'Custom Royal Crown scent blanket with mother & siblings’ scent',
     '5 lb bag of Purina Pro Plan Sport puppy kibble & feeding guide',
     'ISO standard 15-digit microchip with pre-paid AKC Reunite registration',
     'Official State Veterinary Health Certificate with vaccine records',
@@ -87,7 +87,7 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
             <span>Step-by-Step Guidance</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
-            The Von Heritage Adoption Journey
+            The Royal Crown Adoption Journey
           </h2>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
             From the moment you apply to the day your puppy is gently placed in your arms, our white-glove process is built around low-stress transitions, transparent communication, and lifelong support.
@@ -150,7 +150,7 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
                 Everything Your Puppy Needs for Night One
               </h3>
               <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
-                We believe the first 72 hours in your home sets the tone for a lifetime. Every Von Heritage puppy arrives with a comprehensive transition kit curated by canine behaviorists.
+                We believe the first 72 hours in your home sets the tone for a lifetime. Every Royal Crown puppy arrives with a comprehensive transition kit curated by canine behaviorists.
               </p>
               <div className="pt-2">
                 <button

@@ -16,7 +16,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700'],
 });
 
-const siteUrl = process.env.APP_URL || 'https://vonheritagedachshunds.com';
+const siteUrl = process.env.APP_URL || 'https://royalcrowndachshunds.com';
 
 export const viewport: Viewport = {
   themeColor: '#FAF8F5',
@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Von Heritage Dachshunds | Premium Dachshund Puppies & Adoption USA',
+  title: 'Royal Crown Dachshunds | Premium Dachshund Puppies & Adoption USA',
   description:
     'Premier USDA-licensed & AKC Bred with H.E.A.R.T. Dachshund breeder in the USA. Champion lineage miniature & standard Dachshunds with 10-year genetic health guarantees.',
   metadataBase: new URL(siteUrl),
@@ -45,19 +45,19 @@ export const metadata: Metadata = {
     'Flight nanny puppy delivery',
     'IVDD screened dachshund puppies',
   ],
-  authors: [{ name: 'Von Heritage Dachshunds USA' }],
+  authors: [{ name: 'Royal Crown Dachshunds USA' }],
   openGraph: {
-    title: 'Von Heritage Dachshunds | Premier American Dachshund Adoption',
+    title: 'Royal Crown Dachshunds | Premier American Dachshund Adoption',
     description:
       'Ethically raised, health-tested AKC Dachshund puppies with 10-year genetic guarantees. Safe nationwide flight nanny delivery across the USA.',
     url: siteUrl,
-    siteName: 'Von Heritage Dachshunds',
+    siteName: 'Royal Crown Dachshunds',
     images: [
       {
         url: '/images/hero.jpg',
         width: 1200,
         height: 630,
-        alt: 'Von Heritage Dachshund puppy on luxury blanket',
+        alt: 'Royal Crown Dachshund puppy on luxury blanket',
       },
     ],
     locale: 'en_US',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Von Heritage Dachshunds | Premier Dachshund Adoption USA',
+    title: 'Royal Crown Dachshunds | Premier Dachshund Adoption USA',
     description:
       'Ethically raised AKC Dachshund puppies with 10-year genetic guarantees and white-glove flight nanny delivery.',
     images: ['/images/hero.jpg'],
@@ -94,18 +94,18 @@ export default function RootLayout({
       {
         '@type': 'LocalBusiness',
         '@id': `${siteUrl}/#organization`,
-        name: 'Von Heritage Dachshunds USA',
+        name: 'Royal Crown Dachshunds USA',
         url: siteUrl,
         logo: `${siteUrl}/images/hero.jpg`,
         image: `${siteUrl}/images/estate.jpg`,
         description:
           'Premier USDA-licensed and AKC Bred with H.E.A.R.T. Dachshund breeding program operating in Texas Hill Country and Ohio Valley, USA.',
         telephone: '+1-800-555-3694',
-        email: 'concierge@vonheritagedachshunds.com',
+        email: 'concierge@royalcrowndachshunds.com',
         priceRange: '$$$$',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '4820 Heritage Ridge Way',
+          streetAddress: '4820 Royal Crown Way',
           addressLocality: 'Fredericksburg',
           addressRegion: 'TX',
           postalCode: '78624',

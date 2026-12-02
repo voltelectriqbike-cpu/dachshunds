@@ -19,7 +19,7 @@ export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
           {/* Brand info */}
           <div className="lg:col-span-5 space-y-4">
             <h3 className="font-serif font-bold text-2xl text-white tracking-tight">
-              Von Heritage Dachshunds
+              Royal Crown Dachshunds
             </h3>
             <p className="text-xs text-[#A8988B] leading-relaxed max-w-sm">
               America&apos;s premier preservation Dachshund estate. Dedicated to sound spinal structure, gentle lap temperament, and ethical breeding standards backed by a 10-year genetic health guarantee.
@@ -119,11 +119,11 @@ export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
               </p>
               <p>
                 <a
-                  href="mailto:concierge@vonheritagedachshunds.com"
+                  href="mailto:concierge@royalcrowndachshunds.com"
                   className="text-white hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  concierge@vonheritagedachshunds.com
+                  concierge@royalcrowndachshunds.com
                 </a>
               </p>
               <div className="pt-2">
@@ -141,7 +141,7 @@ export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
         {/* Bottom Strip */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#8C7667]">
           <div>
-            &copy; {new Date().getFullYear()} Von Heritage Dachshunds USA. All rights reserved. Registered USDA Class A Breeder #74-A-1892.
+            &copy; {new Date().getFullYear()} Royal Crown Dachshunds USA. All rights reserved. Registered USDA Class A Breeder #74-A-1892.
           </div>
           <div className="flex items-center gap-6">
             <span>Spay/Neuter Companion Agreement</span>

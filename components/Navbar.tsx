@@ -57,7 +57,7 @@ export default function Navbar({
             className="text-left group cursor-pointer focus:outline-none"
           >
             <span className="text-xl sm:text-2xl font-serif font-bold tracking-tight text-[#2D1B11] group-hover:text-[#8B4513] transition-colors whitespace-nowrap shrink-0 block">
-              Von Heritage Dachshunds
+              Royal Crown Dachshunds
             </span>
           </button>
 

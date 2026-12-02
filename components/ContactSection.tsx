@@ -52,7 +52,7 @@ export default function ContactSection() {
                   Message Received, {formData.name || 'Friend'}!
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5A493D] max-w-md mx-auto leading-relaxed">
-                  Thank you for reaching out to Von Heritage. One of our adoption directors will respond via email and telephone within 4 business hours.
+                  Thank you for reaching out to Royal Crown Dachshunds. One of our adoption directors will respond via email and telephone within 4 business hours.
                 </p>
                 <button
                   onClick={() => {
@@ -185,10 +185,10 @@ export default function ContactSection() {
                   <div>
                     <span className="text-[#7A6A5E] block">Adoption Inquiries:</span>
                     <a
-                      href="mailto:concierge@vonheritagedachshunds.com"
+                      href="mailto:concierge@royalcrowndachshunds.com"
                       className="font-semibold text-[#2D1B11] hover:underline"
                     >
-                      concierge@vonheritagedachshunds.com
+                      concierge@royalcrowndachshunds.com
                     </a>
                   </div>
                 </div>
@@ -217,7 +217,7 @@ export default function ContactSection() {
 
               <div className="p-3 bg-[#FAF8F5] rounded-lg border border-[#E8DFD3] space-y-1">
                 <strong className="text-[#2D1B11] block">Texas Hill Country Estate (Headquarters):</strong>
-                <p>4820 Heritage Ridge Way, Fredericksburg, TX 78624</p>
+                <p>4820 Royal Crown Way, Fredericksburg, TX 78624</p>
                 <p className="text-[11px] text-[#8B4513]">
                   Serving Austin, San Antonio, Dallas, Houston & Southwest adopters
                 </p>
