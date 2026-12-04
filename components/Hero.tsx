@@ -2,30 +2,22 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  Award,
-  Plane,
-  HeartHandshake,
   CheckCircle2,
   Pause,
   Play,
   Sparkles,
 } from 'lucide-react';
 
-interface HeroProps {
-  onBrowsePuppies: () => void;
-  onAdoptionProcess: () => void;
-  onOpenReservation: () => void;
-}
-
 interface SlideData {
   id: number;
   image: string;
   puppyName: string;
+  puppySlug: string;
   litter: string;
   kicker: string;
   title: string;
@@ -39,6 +31,7 @@ const SLIDES: SlideData[] = [
     id: 1,
     image: '/images/hero.jpg',
     puppyName: 'Oliver',
+    puppySlug: 'oliver-mini-shaded-red',
     litter: 'Autumn Splendor Litter',
     kicker: 'Premier American Dachshund Estate · Texas & Ohio',
     title: 'Exceptional Dachshunds, Bred with Heritage & Heart.',
@@ -55,6 +48,7 @@ const SLIDES: SlideData[] = [
     id: 2,
     image: '/images/longhair.jpg',
     puppyName: 'Seraphina',
+    puppySlug: 'seraphina-mini-english-cream',
     litter: 'Royal Silk UK Lineage',
     kicker: 'Rare British Pedigree Imports',
     title: 'The Serene Elegance of English Cream Longhairs.',
@@ -71,6 +65,7 @@ const SLIDES: SlideData[] = [
     id: 3,
     image: '/images/dapple.jpg',
     puppyName: 'Jasper',
+    puppySlug: 'jasper-mini-silver-dapple',
     litter: 'Constellation Heritage Litter',
     kicker: 'Artisanal Coat Patterns & Ethical Genetics',
     title: 'Striking Silver Dapples with Zero Genetic Compromise.',
@@ -85,13 +80,9 @@ const SLIDES: SlideData[] = [
   },
 ];
 
-const SLIDE_DURATION = 6500; // 6.5s per slide
+const SLIDE_DURATION = 6500;
 
-export default function Hero({
-  onBrowsePuppies,
-  onAdoptionProcess,
-  onOpenReservation,
-}: HeroProps) {
+export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -112,7 +103,6 @@ export default function Hero({
     setProgress(0);
   };
 
-  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') goToNextSlide();
@@ -122,7 +112,6 @@ export default function Hero({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [goToNextSlide, goToPrevSlide]);
 
-  // Auto-play timer with progress ticker
   useEffect(() => {
     if (isPaused) {
       if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
@@ -149,12 +138,12 @@ export default function Hero({
 
   return (
     <section
-      aria-label="Hero Showcase Revolution Slider"
+      aria-label="Hero Showcase Slider"
       className="relative w-full h-[calc(100vh-80px)] min-h-[560px] max-h-[820px] bg-[#1A1009] overflow-hidden select-none border-b border-[#3D281B]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* 1. Full-Cover Slide Background Images with Smooth Cross-Fade */}
+      {/* Full-Cover Slide Background Images with Smooth Cross-Fade */}
       <AnimatePresence initial={false} mode="sync">
         <motion.div
           key={activeSlide.id}
@@ -174,22 +163,20 @@ export default function Hero({
             referrerPolicy="no-referrer"
           />
 
-          {/* Measured Scrim & Vignette: Guarantees 4.5:1 text contrast while preserving right puppy visibility */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/30 lg:from-black/85 lg:via-black/55 lg:to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
         </motion.div>
       </AnimatePresence>
 
-      {/* 2. Slide Content Layer (Fits within viewport without vertical scroll) */}
+      {/* Slide Content Layer */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between py-6 sm:py-8 lg:py-10">
         {/* Top Slide Meta Bar */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#E5C158] bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-            <span className="w-2 h-2 rounded-full bg-[#E5C158]" />
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-[#E5C158] bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-md border border-white/10">
             <span>{activeSlide.kicker}</span>
           </div>
 
-          <div className="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-white/90 text-xs">
+          <div className="flex items-center gap-2 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-md border border-white/10 text-white/90 text-xs shrink-0">
             <span className="font-mono tabular-nums text-[#E5C158]">
               0{currentSlide + 1}
             </span>
@@ -218,11 +205,14 @@ export default function Hero({
               transition={{ duration: 0.5, ease: 'easeOut' }}
               className="space-y-4"
             >
-              {/* Highlight Tag */}
-              <div className="inline-flex items-center gap-1.5 text-xs text-[#EFE6DC] bg-white/10 backdrop-blur-md px-3 py-1 rounded-md border border-white/15">
+              {/* Highlight Link */}
+              <Link
+                href={`/puppies/${activeSlide.puppySlug}`}
+                className="inline-flex items-center gap-1.5 text-xs text-[#EFE6DC] bg-white/10 hover:bg-white/20 backdrop-blur-md px-3 py-1 rounded-md border border-white/15 transition-colors"
+              >
                 <Sparkles className="w-3.5 h-3.5 text-[#E5C158]" />
-                <span>Featured: {activeSlide.highlightBadge}</span>
-              </div>
+                <span>Featured: {activeSlide.highlightBadge} →</span>
+              </Link>
 
               {/* Main Headline */}
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-serif font-bold text-white leading-[1.12] text-balance drop-shadow-md">
@@ -246,32 +236,31 @@ export default function Hero({
 
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-3">
-                <button
-                  onClick={onBrowsePuppies}
-                  className="px-6 py-3 bg-[#E5C158] hover:bg-[#D4AF37] text-[#21130B] text-xs sm:text-sm font-bold rounded-md shadow-lg transition-all text-center cursor-pointer"
+                <Link
+                  href="/puppies"
+                  className="px-6 py-3 bg-[#E5C158] hover:bg-[#D4AF37] text-[#21130B] text-xs sm:text-sm font-bold rounded-md shadow-lg transition-all text-center whitespace-nowrap"
                 >
                   View Available Puppies
-                </button>
-                <button
-                  onClick={onOpenReservation}
-                  className="px-6 py-3 bg-black/50 hover:bg-black/70 text-white text-xs sm:text-sm font-semibold rounded-md border border-white/25 backdrop-blur-sm transition-colors text-center cursor-pointer"
+                </Link>
+                <Link
+                  href="/reserve"
+                  className="px-6 py-3 bg-black/50 hover:bg-black/70 text-white text-xs sm:text-sm font-semibold rounded-md border border-white/25 backdrop-blur-sm transition-colors text-center whitespace-nowrap"
                 >
                   Reserve Puppy or Join Waitlist
-                </button>
-                <button
-                  onClick={onAdoptionProcess}
-                  className="px-4 py-3 text-xs sm:text-sm text-[#EFE6DC] hover:text-white underline underline-offset-4 transition-colors text-center cursor-pointer"
+                </Link>
+                <Link
+                  href="/adoption"
+                  className="px-4 py-3 text-xs sm:text-sm text-[#EFE6DC] hover:text-white underline underline-offset-4 transition-colors text-center whitespace-nowrap"
                 >
                   How Adoption Works →
-                </button>
+                </Link>
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Bottom Rev Slider Control Dock */}
+        {/* Bottom Slider Control Dock */}
         <div className="pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          {/* Slide Selector Tabs with Live Progress Bar */}
           <div className="flex items-center gap-2 sm:gap-3 flex-1 max-w-md">
             {SLIDES.map((slide, idx) => {
               const isActive = currentSlide === idx;
@@ -300,7 +289,7 @@ export default function Hero({
                     >
                       {slide.puppyName}
                     </span>
-                    <span className="hidden sm:inline text-white/40 text-[10px]">
+                    <span className="hidden sm:inline text-white/40 text-[10px] tabular-nums">
                       0{idx + 1}
                     </span>
                   </div>
@@ -309,7 +298,6 @@ export default function Hero({
             })}
           </div>
 
-          {/* Navigation Chevron Controls */}
           <div className="flex items-center gap-2 self-end sm:self-auto">
             <button
               onClick={goToPrevSlide}

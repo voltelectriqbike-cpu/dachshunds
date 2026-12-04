@@ -1,13 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { ShieldCheck, Heart, Award, Stethoscope, Users, MapPin, CheckCircle2 } from 'lucide-react';
+import Link from 'next/link';
+import { Heart, Award, Stethoscope, Users, MapPin } from 'lucide-react';
 
-interface AboutUsProps {
-  onExploreAvailable: () => void;
-}
-
-export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
+export default function AboutUs() {
   const values = [
     {
       title: 'Spinal Health & IVDD Research',
@@ -36,18 +33,18 @@ export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-24 bg-[#F5EFE6] border-b border-[#E0D3C1]">
+    <section id="about" className="py-12 sm:py-16 bg-[#FAF8F5] border-b border-[#E8DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8B4513] mb-2">
-            <span>Our Heritage & Philosophy</span>
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#8B4513] mb-2">
+            <span>Our Heritage &amp; Philosophy</span>
             <span aria-hidden="true">·</span>
             <span>Founded in 2011</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
+          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
             Fifteen Years of Ethical Breeding in the United States
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
             Royal Crown Dachshunds was established with a singular mission: to safeguard the classical German Dachshund standard while elevating health screening, temperament, and lifetime adopter partnership to the highest standard in America.
           </p>
@@ -74,9 +71,9 @@ export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1B11] text-balance">
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1B11] text-balance">
               Where Open Pastures Meet Loving Family Care
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
               Located outside of Fredericksburg, Texas, our main estate provides wide-open exercise yards with double-fenced perimeter safety and shaded live oak groves. Our satellite breeding facility in Wooster, Ohio provides Midwestern families with convenient proximity for in-person pickups.
             </p>
@@ -86,11 +83,11 @@ export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
 
             <div className="pt-2 grid grid-cols-2 gap-4 text-xs">
               <div className="p-3 bg-white rounded-lg border border-[#E8DFD3]">
-                <div className="font-bold text-[#2D1B11] text-lg font-serif">100%</div>
+                <div className="font-bold text-[#2D1B11] text-lg font-serif tabular-nums">100%</div>
                 <div className="text-[#6B5A4E]">Genetic Screening Passed Prior to Breeding</div>
               </div>
               <div className="p-3 bg-white rounded-lg border border-[#E8DFD3]">
-                <div className="font-bold text-[#2D1B11] text-lg font-serif">10 Years</div>
+                <div className="font-bold text-[#2D1B11] text-lg font-serif tabular-nums">10 Years</div>
                 <div className="text-[#6B5A4E]">Comprehensive Health Warranty Provided</div>
               </div>
             </div>
@@ -110,9 +107,9 @@ export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
                   <div className="p-2.5 bg-[#FAF8F5] w-fit rounded-lg border border-[#E8DFD3]">
                     <Icon className="w-5 h-5 text-[#8B4513]" />
                   </div>
-                  <h4 className="font-serif font-bold text-lg text-[#2D1B11]">
+                  <h3 className="font-serif font-bold text-lg text-[#2D1B11]">
                     {val.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-[#5A493D] leading-relaxed">
                     {val.description}
                   </p>
@@ -125,22 +122,22 @@ export default function AboutUs({ onExploreAvailable }: AboutUsProps) {
         {/* Dedicated Team Callout */}
         <div className="mt-14 bg-white rounded-2xl border border-[#E8DFD3] p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#8B4513]">
-              USA Licensed Care Staff & Resident DVM
+            <span className="text-xs font-semibold tracking-wider text-[#8B4513]">
+              USA Licensed Care Staff &amp; Resident DVM
             </span>
             <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2D1B11]">
-              Meet Our Caretakers & Veterinary Advisory Board
+              Meet Our Caretakers &amp; Veterinary Advisory Board
             </h3>
             <p className="text-xs sm:text-sm text-[#5A493D] max-w-2xl leading-relaxed">
               Our team consists of full-time whelping specialists, certified canine flight attendants, and consulting licensed veterinarians who inspect our facility and oversee neonatal development every single week.
             </p>
           </div>
-          <button
-            onClick={onExploreAvailable}
-            className="px-6 py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs whitespace-nowrap cursor-pointer transition-colors"
+          <Link
+            href="/puppies"
+            className="px-6 py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs whitespace-nowrap transition-colors"
           >
             Browse Available Litters
-          </button>
+          </Link>
         </div>
       </div>
     </section>

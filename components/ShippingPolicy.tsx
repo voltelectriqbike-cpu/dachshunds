@@ -1,31 +1,28 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { US_STATE_SHIPPING } from '@/lib/puppyData';
-import { Plane, ShieldCheck, Thermometer, Heart, Clock, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Plane, ShieldCheck, Thermometer, Heart, Clock, CheckCircle2 } from 'lucide-react';
 
-interface ShippingPolicyProps {
-  onReserveWithShipping: () => void;
-}
-
-export default function ShippingPolicy({ onReserveWithShipping }: ShippingPolicyProps) {
+export default function ShippingPolicy() {
   const [selectedState, setSelectedState] = useState<string>('NY');
 
   const activeShippingData = US_STATE_SHIPPING[selectedState] || US_STATE_SHIPPING['TX'];
 
   return (
-    <section id="shipping" className="py-16 sm:py-24 bg-[#FAF8F5] border-b border-[#E8DFD3]">
+    <section id="shipping" className="py-12 sm:py-16 bg-[#FAF8F5] border-b border-[#E8DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-12">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8B4513] mb-2">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#8B4513] mb-2">
             <span>Nationwide USA Safe Transport</span>
             <span aria-hidden="true">·</span>
             <span>Zero Cargo Policy</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
+          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
             White-Glove Safe Delivery Across All 50 States
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
             Every puppy travels as a priority passenger inside the temperature-controlled aircraft cabin, nestled safely at the feet of our certified canine flight nanny. We hold a strict zero-cargo policy.
           </p>
@@ -33,15 +30,14 @@ export default function ShippingPolicy({ onReserveWithShipping }: ShippingPolicy
 
         {/* 3 Main Transport Tiers */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
-          {/* Option 1: Flight Nanny */}
           <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E8DFD3] flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
             <div className="space-y-3">
               <div className="p-3 bg-[#FAF8F5] w-fit rounded-lg border border-[#E8DFD3]">
                 <Plane className="w-6 h-6 text-[#8B4513]" />
               </div>
-              <h3 className="font-serif font-bold text-xl text-[#2D1B11]">
+              <h2 className="font-serif font-bold text-xl text-[#2D1B11]">
                 In-Cabin Flight Nanny
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
                 Our licensed flight nanny stays with your puppy every second of the journey. Hand-carried through TSA, pampered during flight, and delivered into your arms at your nearest major airport terminal.
               </p>
@@ -57,15 +53,14 @@ export default function ShippingPolicy({ onReserveWithShipping }: ShippingPolicy
             </div>
           </div>
 
-          {/* Option 2: Private VIP Ground Courier */}
           <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E8DFD3] flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
             <div className="space-y-3">
               <div className="p-3 bg-[#FAF8F5] w-fit rounded-lg border border-[#E8DFD3]">
                 <ShieldCheck className="w-6 h-6 text-[#2D5A27]" />
               </div>
-              <h3 className="font-serif font-bold text-xl text-[#2D1B11]">
+              <h2 className="font-serif font-bold text-xl text-[#2D1B11]">
                 Climate Ground Courier
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
                 Dedicated Mercedes Sprinter transport with dual climate control, sterile resting kennels, GPS location sharing, and exercise stops every 3 hours with sanitized turf pads.
               </p>
@@ -81,15 +76,14 @@ export default function ShippingPolicy({ onReserveWithShipping }: ShippingPolicy
             </div>
           </div>
 
-          {/* Option 3: Estate Pickup */}
           <div className="bg-white p-6 sm:p-8 rounded-xl border border-[#E8DFD3] flex flex-col justify-between space-y-4 hover:shadow-md transition-shadow">
             <div className="space-y-3">
               <div className="p-3 bg-[#FAF8F5] w-fit rounded-lg border border-[#E8DFD3]">
                 <Heart className="w-6 h-6 text-[#C5A059]" />
               </div>
-              <h3 className="font-serif font-bold text-xl text-[#2D1B11]">
-                Estate VIP Visit & Pickup
-              </h3>
+              <h2 className="font-serif font-bold text-xl text-[#2D1B11]">
+                Estate VIP Visit &amp; Pickup
+              </h2>
               <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
                 Visit our Texas Hill Country ranch or our Ohio Valley facility. Meet the parents, tour the puppy socialization grounds, and enjoy a private 1-on-1 puppy care consultation.
               </p>
@@ -110,8 +104,8 @@ export default function ShippingPolicy({ onReserveWithShipping }: ShippingPolicy
         <div className="bg-[#F5EFE6] border border-[#E0D3C1] rounded-2xl p-6 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <div className="text-xs uppercase tracking-wider font-semibold text-[#8B4513]">
-                Interactive Transport Cost & Route Estimator
+              <div className="text-xs tracking-wider font-semibold text-[#8B4513]">
+                Interactive Transport Cost &amp; Route Estimator
               </div>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1B11]">
                 Check Delivery to Your State
@@ -187,12 +181,12 @@ export default function ShippingPolicy({ onReserveWithShipping }: ShippingPolicy
               </div>
 
               <div className="pt-2">
-                <button
-                  onClick={onReserveWithShipping}
-                  className="w-full py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors cursor-pointer text-center"
+                <Link
+                  href={`/reserve?state=${activeShippingData.stateCode}`}
+                  className="block w-full py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors text-center"
                 >
                   Proceed with {activeShippingData.stateName} Flight Nanny Reservation
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -211,7 +205,7 @@ export default function ShippingPolicy({ onReserveWithShipping }: ShippingPolicy
           <div className="flex items-start gap-3 p-4 bg-white rounded-lg border border-[#E8DFD3]">
             <Clock className="w-5 h-5 text-[#2D5A27] shrink-0 mt-0.5" />
             <div>
-              <strong className="text-[#2D1B11] block mb-0.5">Real-Time GPS & SMS Check-Ins</strong>
+              <strong className="text-[#2D1B11] block mb-0.5">Real-Time GPS &amp; SMS Check-Ins</strong>
               You receive photos at boarding, mid-flight updates, and terminal meeting coordination.
             </div>
           </div>

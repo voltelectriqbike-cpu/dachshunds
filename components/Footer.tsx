@@ -1,13 +1,10 @@
 'use client';
 
-import { ShieldCheck, Award, Heart, Phone, Mail, ArrowUp } from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ShieldCheck, Award, Phone, Mail, ArrowUp } from 'lucide-react';
 
-interface FooterProps {
-  onNavigate: (id: string) => void;
-  onOpenReservation: () => void;
-}
-
-export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -18,9 +15,19 @@ export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#3D281B]">
           {/* Brand info */}
           <div className="lg:col-span-5 space-y-4">
-            <h3 className="font-serif font-bold text-2xl text-white tracking-tight">
-              Royal Crown Dachshunds
-            </h3>
+            <Link href="/" className="inline-flex items-center gap-3.5 group">
+              <Image
+                src="/images/site-icon.jpg"
+                alt="Royal Crown Dachshunds Crest Logo"
+                width={48}
+                height={48}
+                className="w-12 h-12 rounded-xl object-cover border border-[#D4AF37]/40 shrink-0"
+                referrerPolicy="no-referrer"
+              />
+              <h3 className="font-serif font-bold text-2xl text-white tracking-tight group-hover:text-[#D4AF37] transition-colors">
+                Royal Crown Dachshunds
+              </h3>
+            </Link>
             <p className="text-xs text-[#A8988B] leading-relaxed max-w-sm">
               America&apos;s premier preservation Dachshund estate. Dedicated to sound spinal structure, gentle lap temperament, and ethical breeding standards backed by a 10-year genetic health guarantee.
             </p>
@@ -44,60 +51,79 @@ export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
             </h4>
             <ul className="space-y-2">
               <li>
-                <button
-                  onClick={() => onNavigate('puppies')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <Link href="/" className="hover:text-white transition-colors block">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/puppies" className="hover:text-white transition-colors block">
                   Available Puppies
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('adoption')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <Link href="/adoption" className="hover:text-white transition-colors block">
                   Adoption Process
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('about')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Our Philosophy & Land
-                </button>
+                <Link href="/about" className="hover:text-white transition-colors block">
+                  Our Philosophy &amp; Land
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('shipping')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <Link href="/shipping" className="hover:text-white transition-colors block">
                   Flight Nanny Transport
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={onOpenReservation}
-                  className="hover:text-white transition-colors cursor-pointer text-left text-[#D4AF37]"
-                >
+                <Link href="/contact" className="hover:text-white transition-colors block">
+                  Contact &amp; Estate Visits
+                </Link>
+              </li>
+              <li>
+                <Link href="/reserve" className="hover:text-white transition-colors block text-[#D4AF37]">
                   Reservation Portal
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Coats & Varieties */}
+          {/* Coats & Varieties (WooCommerce Category Links) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="font-serif font-semibold text-sm text-white uppercase tracking-wider text-[11px]">
-              Our Breeds
+              Shop by Variety
             </h4>
-            <ul className="space-y-1.5 text-[#A8988B]">
-              <li>Smooth Coat (Shorthair)</li>
-              <li>English Cream Longhaired</li>
-              <li>Miniature Wirehaired</li>
-              <li>Silver & Chocolate Dapples</li>
-              <li>Clear & Shaded Reds</li>
-              <li>Standard & Miniature</li>
+            <ul className="space-y-2 text-[#A8988B]">
+              <li>
+                <Link href="/puppies?coat=Smooth" className="hover:text-white transition-colors block">
+                  Smooth Coat (Shorthair)
+                </Link>
+              </li>
+              <li>
+                <Link href="/puppies?coat=Longhaired" className="hover:text-white transition-colors block">
+                  English Cream Longhaired
+                </Link>
+              </li>
+              <li>
+                <Link href="/puppies?coat=Wirehaired" className="hover:text-white transition-colors block">
+                  Miniature Wirehaired
+                </Link>
+              </li>
+              <li>
+                <Link href="/puppies?color=Dapple+%2F+Piebald" className="hover:text-white transition-colors block">
+                  Silver &amp; Chocolate Dapples
+                </Link>
+              </li>
+              <li>
+                <Link href="/puppies?color=Red" className="hover:text-white transition-colors block">
+                  Clear &amp; Shaded Reds
+                </Link>
+              </li>
+              <li>
+                <Link href="/puppies?size=Standard" className="hover:text-white transition-colors block">
+                  Standard &amp; Miniature
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -127,12 +153,12 @@ export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
                 </a>
               </p>
               <div className="pt-2">
-                <button
-                  onClick={onOpenReservation}
-                  className="w-full py-2 bg-[#D4AF37] hover:bg-[#C5A059] text-[#21130B] font-semibold rounded text-xs transition-colors cursor-pointer"
+                <Link
+                  href="/reserve"
+                  className="block w-full py-2 text-center bg-[#D4AF37] hover:bg-[#C5A059] text-[#21130B] font-semibold rounded text-xs transition-colors"
                 >
                   Reserve Puppy ($500 Deposit)
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -144,8 +170,12 @@ export default function Footer({ onNavigate, onOpenReservation }: FooterProps) {
             &copy; {new Date().getFullYear()} Royal Crown Dachshunds USA. All rights reserved. Registered USDA Class A Breeder #74-A-1892.
           </div>
           <div className="flex items-center gap-6">
-            <span>Spay/Neuter Companion Agreement</span>
-            <span>10-Year Genetic Warranty</span>
+            <Link href="/adoption" className="hover:text-white transition-colors">
+              Spay/Neuter Companion Agreement
+            </Link>
+            <Link href="/about" className="hover:text-white transition-colors">
+              10-Year Genetic Warranty
+            </Link>
             <button
               onClick={scrollToTop}
               className="flex items-center gap-1 text-[#D8CEBE] hover:text-white transition-colors cursor-pointer"

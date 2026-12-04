@@ -1,0 +1,377 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Puppy, PUPPIES_DATA } from '@/lib/puppyData';
+import PageBreadcrumb from '@/components/PageBreadcrumb';
+import { CheckCircle2, FileCheck, Stethoscope, ShieldCheck, ArrowLeft, Plane } from 'lucide-react';
+
+interface PuppyDetailViewProps {
+  puppy: Puppy;
+}
+
+export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState<'health' | 'lineage' | 'package'>('health');
+
+  const isAvailable = puppy.status === 'Available';
+  const displayImages = puppy.galleryImages?.length > 0 ? puppy.galleryImages : [puppy.image];
+  const relatedPuppies = PUPPIES_DATA.filter((p) => p.id !== puppy.id).slice(0, 3);
+
+  return (
+    <div className="bg-[#FAF8F5]">
+      <PageBreadcrumb
+        items={[
+          { label: 'Available Puppies', href: '/puppies' },
+          { label: puppy.name },
+        ]}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+        {/* Back to catalog link */}
+        <div>
+          <Link
+            href="/puppies"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B4513] hover:text-[#2D1B11] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to All Available Puppies</span>
+          </Link>
+        </div>
+
+        {/* Contiguous WooCommerce Product Detail Module */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Sticky Gallery Left */}
+          <div className="lg:col-span-6 space-y-4 lg:sticky lg:top-28">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#F5EFE6] border border-[#E0D3C1] shadow-sm">
+              <Image
+                src={displayImages[activeImageIndex] || puppy.image}
+                alt={`${puppy.name} - ${puppy.coatType} ${puppy.colorPattern} Dachshund`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute top-4 left-4 bg-[#FAF8F5]/95 backdrop-blur-sm px-3 py-1.5 rounded text-xs font-semibold text-[#2D1B11] border border-[#E0D3C1]">
+                {isAvailable ? 'Available for Adoption' : 'Reserved / Deposit Received'}
+              </div>
+            </div>
+
+            {displayImages.length > 1 && (
+              <div className="flex gap-3">
+                {displayImages.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveImageIndex(idx)}
+                    className={`relative w-24 h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                      activeImageIndex === idx
+                        ? 'border-[#8B4513] ring-2 ring-[#8B4513]/20'
+                        : 'border-[#E8DFD3] opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`${puppy.name} thumbnail ${idx + 1}`}
+                      fill
+                      className="object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Sticky Purchase & Details Module Right */}
+          <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border border-[#E8DFD3] space-y-6">
+            <div>
+              <div className="flex items-center gap-2 text-xs text-[#7A6A5E] mb-2">
+                <span>{puppy.coatType} Coat</span>
+                <span aria-hidden="true">·</span>
+                <span>{puppy.colorPattern}</span>
+                <span aria-hidden="true">·</span>
+                <span>{puppy.gender}</span>
+                <span aria-hidden="true">·</span>
+                <span>{puppy.size}</span>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-4">
+                <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11]">
+                  {puppy.name}
+                </h1>
+                <div className="text-2xl sm:text-3xl font-serif font-bold text-[#2D1B11] tabular-nums">
+                  ${puppy.price.toLocaleString()}
+                </div>
+              </div>
+
+              <div className="text-xs font-semibold text-[#8B4513] mt-1">
+                {puppy.litterName} · Microchip #{puppy.microchip}
+              </div>
+            </div>
+
+            <p className="text-sm text-[#4A3B32] leading-relaxed border-t border-[#F2ECE3] pt-4">
+              {puppy.personality}
+            </p>
+
+            <div className="text-xs text-[#8B4513] font-medium">
+              Distinctive Trait: {puppy.specialTrait}
+            </div>
+
+            {/* Vital Specs Grid */}
+            <div className="grid grid-cols-2 gap-3 text-xs bg-[#FAF8F5] p-4 rounded-xl border border-[#E8DFD3]">
+              <div>
+                <span className="text-[#7A6A5E] block">Date of Birth</span>
+                <span className="font-semibold text-[#2D1B11]">{puppy.birthDate}</span>
+              </div>
+              <div>
+                <span className="text-[#7A6A5E] block">Placement / Ready Date</span>
+                <span className="font-semibold text-[#2D1B11]">{puppy.readyDate}</span>
+              </div>
+              <div>
+                <span className="text-[#7A6A5E] block">Estimated Adult Weight</span>
+                <span className="font-semibold text-[#2D1B11]">{puppy.estimatedWeight}</span>
+              </div>
+              <div>
+                <span className="text-[#7A6A5E] block">AKC Registration</span>
+                <span className="font-semibold text-[#2D5A27]">Official Certified Litter</span>
+              </div>
+            </div>
+
+            {/* Deposit & Primary CTA */}
+            <div className="space-y-3 pt-2 border-t border-[#F2ECE3]">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#6B5A4E]">Reservation Deposit (Credited 100%):</span>
+                <span className="font-bold text-[#2D1B11] tabular-nums">${puppy.depositAmount}</span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                {isAvailable ? (
+                  <Link
+                    href={`/reserve?puppy=${puppy.slug}`}
+                    className="flex-1 py-3.5 px-6 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-sm font-semibold rounded-md shadow-sm transition-colors text-center"
+                  >
+                    Reserve {puppy.name} Now ($500 Deposit)
+                  </Link>
+                ) : (
+                  <span className="flex-1 py-3.5 px-6 bg-stone-200 text-stone-500 text-sm font-semibold rounded-md text-center cursor-not-allowed">
+                    Currently Reserved
+                  </span>
+                )}
+                <Link
+                  href={`/contact?puppy=${encodeURIComponent(puppy.name)}`}
+                  className="py-3.5 px-5 bg-[#FAF8F5] hover:bg-[#F2ECE3] text-[#2D1B11] border border-[#D8CEBE] text-sm font-semibold rounded-md transition-colors text-center whitespace-nowrap"
+                >
+                  Inquire About {puppy.name}
+                </Link>
+              </div>
+            </div>
+
+            {/* Quick Assurances */}
+            <div className="pt-3 border-t border-[#F2ECE3] space-y-2 text-xs text-[#5A493D]">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#2D5A27] shrink-0" />
+                <span>Includes written 10-Year Genetic Health Warranty</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Plane className="w-4 h-4 text-[#8B4513] shrink-0" />
+                <span>
+                  Nationwide In-Cabin Flight Nanny delivery available ·{' '}
+                  <Link href="/shipping" className="text-[#8B4513] underline">
+                    Estimate state rates
+                  </Link>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* WooCommerce-Style Product Tabs */}
+        <div className="bg-white rounded-2xl border border-[#E8DFD3] overflow-hidden">
+          <div className="flex border-b border-[#E8DFD3] bg-[#F5EFE6] overflow-x-auto">
+            <button
+              onClick={() => setActiveTab('health')}
+              className={`px-6 py-4 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
+                activeTab === 'health'
+                  ? 'border-[#2D1B11] text-[#2D1B11] bg-white'
+                  : 'border-transparent text-[#6B5A4E] hover:text-[#2D1B11]'
+              }`}
+            >
+              Genetic &amp; Health Clearances
+            </button>
+            <button
+              onClick={() => setActiveTab('lineage')}
+              className={`px-6 py-4 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
+                activeTab === 'lineage'
+                  ? 'border-[#2D1B11] text-[#2D1B11] bg-white'
+                  : 'border-transparent text-[#6B5A4E] hover:text-[#2D1B11]'
+              }`}
+            >
+              Pedigree &amp; Lineage
+            </button>
+            <button
+              onClick={() => setActiveTab('package')}
+              className={`px-6 py-4 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
+                activeTab === 'package'
+                  ? 'border-[#2D1B11] text-[#2D1B11] bg-white'
+                  : 'border-transparent text-[#6B5A4E] hover:text-[#2D1B11]'
+              }`}
+            >
+              Gotcha Day Adoption Package
+            </button>
+          </div>
+
+          <div className="p-6 sm:p-8">
+            {activeTab === 'health' && (
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <Stethoscope className="w-5 h-5 text-[#2D5A27]" />
+                  <h2 className="font-serif font-bold text-xl text-[#2D1B11]">
+                    Veterinary &amp; Genetic Health Clearances
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-[#6B5A4E] max-w-3xl">
+                  We test all parents through OFA, Embark Veterinary Genetics, and Animal Genetics USA. Every puppy is 100% unaffected by breed-specific hereditary defects.
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                  <div className="p-4 bg-[#FAF8F5] border border-[#E8DFD3] rounded-xl text-xs space-y-1.5">
+                    <div className="font-semibold text-[#2D1B11] flex items-center justify-between">
+                      <span>PRA-cord1 Eye Test</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#2D5A27]" />
+                    </div>
+                    <div className="text-[#2D5A27] font-medium">{puppy.healthClearances.praCord1}</div>
+                    <p className="text-[11px] text-[#7A6A5E]">
+                      Zero progressive retinal atrophy genetic markers.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-[#FAF8F5] border border-[#E8DFD3] rounded-xl text-xs space-y-1.5">
+                    <div className="font-semibold text-[#2D1B11] flex items-center justify-between">
+                      <span>CDDY / CDPA (IVDD Risk)</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#2D5A27]" />
+                    </div>
+                    <div className="text-[#2D5A27] font-medium">{puppy.healthClearances.cddyIvdd}</div>
+                    <p className="text-[11px] text-[#7A6A5E]">
+                      Spinal health gene profile screened for vertebral calcification.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-[#FAF8F5] border border-[#E8DFD3] rounded-xl text-xs space-y-1.5">
+                    <div className="font-semibold text-[#2D1B11] flex items-center justify-between">
+                      <span>OFA Patella &amp; Cardiac</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#2D5A27]" />
+                    </div>
+                    <div className="text-[#2D5A27] font-medium">{puppy.healthClearances.patellaOFA}</div>
+                    <p className="text-[11px] text-[#7A6A5E]">
+                      Examined and certified by board-licensed orthopedic vet.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'lineage' && (
+              <div className="space-y-4 max-w-2xl">
+                <h2 className="font-serif font-bold text-xl text-[#2D1B11]">
+                  Official Sire &amp; Dam Lineage
+                </h2>
+                <div className="divide-y divide-[#F2ECE3] text-xs sm:text-sm">
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#7A6A5E]">Sire (Father):</span>
+                    <span className="font-semibold text-[#2D1B11] text-right">{puppy.sire}</span>
+                  </div>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#7A6A5E]">Dam (Mother):</span>
+                    <span className="font-semibold text-[#2D1B11] text-right">{puppy.dam}</span>
+                  </div>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#7A6A5E]">Litter Name:</span>
+                    <span className="font-semibold text-[#8B4513] text-right">{puppy.litterName}</span>
+                  </div>
+                  <div className="py-3 flex justify-between gap-4">
+                    <span className="text-[#7A6A5E]">Microchip Registry ID:</span>
+                    <span className="font-mono text-[#2D1B11] text-right">{puppy.microchip}</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'package' && (
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <FileCheck className="w-5 h-5 text-[#8B4513]" />
+                  <h2 className="font-serif font-bold text-xl text-[#2D1B11]">
+                    Included With {puppy.name} on Gotcha Day
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#4A3B32]">
+                  {[
+                    'AKC Registration Certificate (Full or Limited)',
+                    'Signed 10-Year Genetic Health Warranty',
+                    'USDA State Veterinary Travel Health Certificate',
+                    'Lifetime Microchip with Pre-Paid AKC Reunite',
+                    'Blanket with Mother & Littermates’ Scent',
+                    '30-Day Complimentary Pet Insurance Coverage',
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2.5 p-3 bg-[#FAF8F5] rounded-lg border border-[#E8DFD3]">
+                      <CheckCircle2 className="w-4 h-4 text-[#2D5A27] shrink-0" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Related Puppies (WooCommerce Related Products) */}
+        <div className="space-y-6 pt-4">
+          <div className="flex items-baseline justify-between border-b border-[#E8DFD3] pb-4">
+            <h2 className="text-2xl font-serif font-bold text-[#2D1B11]">
+              Other Puppies You May Love
+            </h2>
+            <Link href="/puppies" className="text-xs font-semibold text-[#8B4513] hover:underline">
+              View Full Catalog →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {relatedPuppies.map((rel) => (
+              <Link
+                key={rel.id}
+                href={`/puppies/${rel.slug}`}
+                className="group bg-white rounded-xl border border-[#E8DFD3] overflow-hidden flex flex-col hover:shadow-md transition-all"
+              >
+                <div className="relative aspect-[4/3] bg-[#F5EFE6] overflow-hidden">
+                  <Image
+                    src={rel.image}
+                    alt={rel.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <div className="p-4 flex items-baseline justify-between">
+                  <div>
+                    <h3 className="font-serif font-bold text-lg text-[#2D1B11] group-hover:text-[#8B4513]">
+                      {rel.name}
+                    </h3>
+                    <div className="text-xs text-[#6B5A4E]">
+                      {rel.coatType} · {rel.colorPattern}
+                    </div>
+                  </div>
+                  <span className="font-serif font-bold text-[#2D1B11] tabular-nums">
+                    ${rel.price.toLocaleString()}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

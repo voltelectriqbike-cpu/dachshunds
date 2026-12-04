@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {
   FileText,
   HeartHandshake,
@@ -8,15 +9,10 @@ import {
   Plane,
   Gift,
   CheckCircle2,
-  Sparkles,
-  ShieldAlert,
 } from 'lucide-react';
+import { UPCOMING_LITTERS } from '@/lib/puppyData';
 
-interface AdoptionProcessProps {
-  onStartApplication: () => void;
-}
-
-export default function AdoptionProcess({ onStartApplication }: AdoptionProcessProps) {
+export default function AdoptionProcess() {
   const steps = [
     {
       step: '01',
@@ -77,18 +73,18 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
   ];
 
   return (
-    <section id="adoption" className="py-16 sm:py-24 bg-[#F5EFE6] border-b border-[#E0D3C1]">
+    <section id="adoption" className="py-12 sm:py-16 bg-[#FAF8F5] border-b border-[#E8DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8B4513] mb-2">
-            <span>Seamless & Humane Placement</span>
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#8B4513] mb-2">
+            <span>Seamless &amp; Humane Placement</span>
             <span aria-hidden="true">·</span>
             <span>Step-by-Step Guidance</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
+          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
             The Royal Crown Adoption Journey
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
             From the moment you apply to the day your puppy is gently placed in your arms, our white-glove process is built around low-stress transitions, transparent communication, and lifelong support.
           </p>
@@ -96,14 +92,13 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
 
         {/* 5-Step Process Timeline */}
         <div className="space-y-6">
-          {steps.map((item, index) => {
+          {steps.map((item) => {
             const IconComponent = item.icon;
             return (
               <div
                 key={item.step}
                 className="bg-white rounded-xl border border-[#E8DFD3] p-6 sm:p-8 transition-all hover:shadow-md grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
               >
-                {/* Step indicator & icon */}
                 <div className="md:col-span-3 flex items-center gap-4">
                   <div className="text-3xl sm:text-4xl font-serif font-bold text-[#8B4513] tabular-nums">
                     {item.step}
@@ -113,11 +108,10 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
                   </div>
                 </div>
 
-                {/* Content */}
                 <div className="md:col-span-6 space-y-1.5">
-                  <h3 className="text-lg sm:text-xl font-serif font-bold text-[#2D1B11]">
+                  <h2 className="text-lg sm:text-xl font-serif font-bold text-[#2D1B11]">
                     {item.title}
-                  </h3>
+                  </h2>
                   <div className="text-xs font-semibold text-[#8B4513]">
                     {item.subtitle}
                   </div>
@@ -126,7 +120,6 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
                   </p>
                 </div>
 
-                {/* Highlight Badge & Callout */}
                 <div className="md:col-span-3 flex flex-col justify-between h-full space-y-3 pt-2 md:pt-0 border-t md:border-t-0 md:border-l border-[#F2ECE3] md:pl-6 text-xs">
                   <div className="bg-[#FAF8F5] p-3 rounded-lg border border-[#E8DFD3] text-[#2D1B11] font-medium">
                     <span className="text-[#2D5A27] font-semibold block mb-0.5">Assurance:</span>
@@ -138,11 +131,61 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
           })}
         </div>
 
+        {/* Upcoming Planned Litters Schedule */}
+        <div className="mt-14 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E8DFD3] pb-4">
+            <div>
+              <h2 className="text-2xl font-serif font-bold text-[#2D1B11]">
+                Upcoming Planned Litters (2027)
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5A493D] mt-1">
+                Priority reservations allow you to choose your preferred coat and gender ahead of public release.
+              </p>
+            </div>
+            <Link
+              href="/reserve?type=waitlist"
+              className="text-xs font-semibold text-[#8B4513] hover:underline whitespace-nowrap"
+            >
+              Reserve Priority Spot →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {UPCOMING_LITTERS.map((litter) => (
+              <div
+                key={litter.id}
+                className="bg-white rounded-xl border border-[#E8DFD3] p-6 flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-[#2D5A27]">
+                    {litter.availableReservations} of {litter.totalSpots} spots open
+                  </div>
+                  <h3 className="font-serif font-bold text-lg text-[#2D1B11]">
+                    {litter.title}
+                  </h3>
+                  <div className="text-xs font-medium text-[#8B4513]">{litter.pairing}</div>
+                  <div className="pt-2 space-y-1 text-xs text-[#5A493D]">
+                    <div>Expected Birth: <strong className="text-[#2D1B11]">{litter.expectedDate}</strong></div>
+                    <div>Est. Take Home: <strong className="text-[#2D1B11]">{litter.takeHomeDate}</strong></div>
+                    <div>Colors: {litter.expectedColors}</div>
+                  </div>
+                </div>
+                <Link
+                  href="/reserve?type=waitlist"
+                  className="block w-full py-2.5 text-center bg-[#FAF8F5] hover:bg-[#F2ECE3] text-[#2D1B11] border border-[#D8CEBE] text-xs font-semibold rounded transition-colors"
+                >
+                  Reserve Litter Spot
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Welcome Kit Box */}
         <div className="mt-14 bg-white rounded-2xl border border-[#E8DFD3] p-6 sm:p-10 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8B4513]">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#8B4513]">
                 <Gift className="w-4 h-4" />
                 <span>The Welcome Home Experience</span>
               </div>
@@ -152,13 +195,19 @@ export default function AdoptionProcess({ onStartApplication }: AdoptionProcessP
               <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
                 We believe the first 72 hours in your home sets the tone for a lifetime. Every Royal Crown puppy arrives with a comprehensive transition kit curated by canine behaviorists.
               </p>
-              <div className="pt-2">
-                <button
-                  onClick={onStartApplication}
-                  className="px-6 py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors cursor-pointer"
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  href="/reserve"
+                  className="px-6 py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors"
                 >
                   Start Your Adoption Application
-                </button>
+                </Link>
+                <Link
+                  href="/puppies"
+                  className="px-5 py-3 bg-[#FAF8F5] hover:bg-[#F2ECE3] text-[#2D1B11] border border-[#D8CEBE] text-xs sm:text-sm font-semibold rounded-md transition-colors"
+                >
+                  Browse Available Puppies
+                </Link>
               </div>
             </div>
 

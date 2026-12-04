@@ -33,6 +33,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: [
+      { url: '/icon.jpg', type: 'image/jpeg' },
+      { url: '/images/site-icon.jpg', type: 'image/jpeg' },
+    ],
+    shortcut: ['/images/site-icon.jpg'],
+    apple: [{ url: '/apple-icon.jpg', type: 'image/jpeg' }],
+  },
   keywords: [
     'Dachshund puppies USA',
     'Miniature Dachshund adoption',
@@ -54,10 +62,10 @@ export const metadata: Metadata = {
     siteName: 'Royal Crown Dachshunds',
     images: [
       {
-        url: '/images/hero.jpg',
+        url: '/images/google-featured.jpg',
         width: 1200,
-        height: 630,
-        alt: 'Royal Crown Dachshund puppy on luxury blanket',
+        height: 675,
+        alt: 'Royal Crown Dachshunds — Miniature Shaded Red and English Cream Dachshund puppies resting in Texas Hill Country estate',
       },
     ],
     locale: 'en_US',
@@ -68,7 +76,7 @@ export const metadata: Metadata = {
     title: 'Royal Crown Dachshunds | Premier Dachshund Adoption USA',
     description:
       'Ethically raised AKC Dachshund puppies with 10-year genetic guarantees and white-glove flight nanny delivery.',
-    images: ['/images/hero.jpg'],
+    images: ['/images/google-featured.jpg'],
   },
   robots: {
     index: true,
@@ -83,6 +91,9 @@ export const metadata: Metadata = {
   },
 };
 
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+
 export default function RootLayout({
   children,
 }: {
@@ -92,12 +103,34 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: 'Royal Crown Dachshunds',
+        description:
+          'Premier USDA-licensed & AKC Bred with H.E.A.R.T. Dachshund breeder in the USA.',
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/images/google-featured.jpg`,
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
         '@type': 'LocalBusiness',
         '@id': `${siteUrl}/#organization`,
         name: 'Royal Crown Dachshunds USA',
         url: siteUrl,
-        logo: `${siteUrl}/images/hero.jpg`,
-        image: `${siteUrl}/images/estate.jpg`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/images/site-icon.jpg`,
+          width: 512,
+          height: 512,
+        },
+        image: [
+          `${siteUrl}/images/google-featured.jpg`,
+          `${siteUrl}/images/estate.jpg`,
+        ],
         description:
           'Premier USDA-licensed and AKC Bred with H.E.A.R.T. Dachshund breeding program operating in Texas Hill Country and Ohio Valley, USA.',
         telephone: '+1-800-555-3694',
@@ -178,8 +211,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#FAF8F5] text-[#2D241E] antialiased">
-        {children}
+      <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#2D241E] antialiased">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

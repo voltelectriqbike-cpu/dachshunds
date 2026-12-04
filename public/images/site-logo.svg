@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none">
+  <rect x="4" y="8" width="80" height="80" rx="14" fill="#2D1B11"/>
+  <rect x="8" y="12" width="72" height="72" rx="10" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.55"/>
+  <!-- Royal Crown -->
+  <path d="M26 42L31 28L38 35L44 23L50 35L57 28L62 42H26Z" fill="#D4AF37"/>
+  <rect x="26" y="44" width="36" height="4" rx="1.5" fill="#D4AF37"/>
+  <circle cx="31" cy="26" r="2" fill="#E5C158"/>
+  <circle cx="44" cy="21" r="2.2" fill="#E5C158"/>
+  <circle cx="57" cy="26" r="2" fill="#E5C158"/>
+  <!-- Dachshund Silhouette -->
+  <path d="M24 62C24 60 26 57 29 56L32 54C33 52 35 51 37 51C39 51 40 53 40 55V57H57C61 57 64 58 66 60L70 58L67 63C66 64 65 65 63 65V72H59V66H40V72H36V65C33 65 31 64 29 63L25 63C24 63 24 62.5 24 62Z" fill="#FAF8F5"/>
+  <!-- Brand Wordmark -->
+  <text x="102" y="45" font-family="Georgia, 'Playfair Display', serif" font-size="25" font-weight="700" fill="#2D1B11" letter-spacing="-0.4">Royal Crown</text>
+  <text x="103" y="68" font-family="Georgia, 'Playfair Display', serif" font-size="16" font-weight="600" fill="#8B4513" letter-spacing="3.2">DACHSHUNDS</text>
+</svg>

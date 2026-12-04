@@ -1,18 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Phone, Clock, MapPin, CheckCircle2, Send, MessageSquare } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
+import { Mail, Phone, Clock, MapPin, CheckCircle2, Send } from 'lucide-react';
 
 export default function ContactSection() {
+  const searchParams = useSearchParams();
+  const puppyQuery = searchParams.get('puppy');
+
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
     phone: '',
     topic: 'Available Puppy Inquiry',
-    message: '',
-  });
+    message: puppyQuery
+      ? `Hello, I would like to learn more about ${puppyQuery} and upcoming availability.`
+      : '',
+  }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,17 +30,17 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-[#FAF8F5] border-b border-[#E8DFD3]">
+    <section id="contact" className="py-12 sm:py-16 bg-[#FAF8F5] border-b border-[#E8DFD3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-14">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-[#8B4513] mb-2">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#8B4513] mb-2">
             <span>Direct Concierge Desk</span>
             <span aria-hidden="true">·</span>
             <span>Reach Our Family Staff</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
+          <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
             Connect with Our Dachshund Specialists
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
             Whether you have questions regarding upcoming whelping dates, want to schedule a private ranch visit, or need advice on puppy preparation, our family is here to assist.
           </p>
@@ -48,9 +54,9 @@ export default function ContactSection() {
                 <div className="w-14 h-14 bg-[#EAF2E8] text-[#2D5A27] rounded-full flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif font-bold text-2xl text-[#2D1B11]">
+                <h2 className="font-serif font-bold text-2xl text-[#2D1B11]">
                   Message Received, {formData.name || 'Friend'}!
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-[#5A493D] max-w-md mx-auto leading-relaxed">
                   Thank you for reaching out to Royal Crown Dachshunds. One of our adoption directors will respond via email and telephone within 4 business hours.
                 </p>
@@ -122,7 +128,7 @@ export default function ContactSection() {
                       <option>Schedule In-Person Estate Visit</option>
                       <option>Future Litter Waitlist Consultation</option>
                       <option>Flight Nanny Safe Transport Question</option>
-                      <option>Health Guarantee & Pedigree Inquiry</option>
+                      <option>Health Guarantee &amp; Pedigree Inquiry</option>
                     </select>
                   </div>
                 </div>
@@ -162,9 +168,9 @@ export default function ContactSection() {
           {/* Right Column: Information, Phone, Address, Hours */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white p-6 rounded-xl border border-[#E8DFD3] space-y-4">
-              <h3 className="font-serif font-bold text-xl text-[#2D1B11]">
+              <h2 className="font-serif font-bold text-xl text-[#2D1B11]">
                 Direct Contact Points
-              </h3>
+              </h2>
 
               <div className="space-y-3.5 text-xs text-[#5A493D]">
                 <div className="flex items-start gap-3">
@@ -196,7 +202,7 @@ export default function ContactSection() {
                 <div className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-[#8B4513] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-[#7A6A5E] block">Office & Visiting Hours:</span>
+                    <span className="text-[#7A6A5E] block">Office &amp; Visiting Hours:</span>
                     <span className="font-medium text-[#2D1B11]">
                       Monday – Saturday: 9:00 AM – 6:00 PM CST
                     </span>
@@ -210,16 +216,16 @@ export default function ContactSection() {
 
             {/* Estate Locations */}
             <div className="bg-white p-6 rounded-xl border border-[#E8DFD3] space-y-3 text-xs text-[#5A493D]">
-              <h4 className="font-serif font-bold text-lg text-[#2D1B11] flex items-center gap-2">
+              <h3 className="font-serif font-bold text-lg text-[#2D1B11] flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#8B4513]" />
                 <span>Our Physical Estate Locations</span>
-              </h4>
+              </h3>
 
               <div className="p-3 bg-[#FAF8F5] rounded-lg border border-[#E8DFD3] space-y-1">
                 <strong className="text-[#2D1B11] block">Texas Hill Country Estate (Headquarters):</strong>
                 <p>4820 Royal Crown Way, Fredericksburg, TX 78624</p>
                 <p className="text-[11px] text-[#8B4513]">
-                  Serving Austin, San Antonio, Dallas, Houston & Southwest adopters
+                  Serving Austin, San Antonio, Dallas, Houston &amp; Southwest adopters
                 </p>
               </div>
 
@@ -227,7 +233,7 @@ export default function ContactSection() {
                 <strong className="text-[#2D1B11] block">Ohio Valley Estate (Midwest Branch):</strong>
                 <p>1420 Buckeye Run, Wooster, OH 44691</p>
                 <p className="text-[11px] text-[#8B4513]">
-                  Serving Columbus, Cleveland, Chicago, Pittsburgh & East Coast adopters
+                  Serving Columbus, Cleveland, Chicago, Pittsburgh &amp; East Coast adopters
                 </p>
               </div>
             </div>
