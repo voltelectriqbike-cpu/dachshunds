@@ -77,7 +77,7 @@ function ReservationCheckoutInner() {
       ? US_STATE_SHIPPING[formData.state]?.flightNannyEst || 450
       : formData.transportMethod === 'ground-vip'
       ? US_STATE_SHIPPING[formData.state]?.groundVipEst || 580
-      : 0;
+      : 200;
 
   const totalPuppyPrice = selectionType === 'specific-puppy' ? currentPuppy.price : 3400;
   const remainingBalance = totalPuppyPrice - depositAmount;
@@ -372,7 +372,18 @@ function ReservationCheckoutInner() {
                     <label className="font-semibold text-[#2D1B11] block mb-1">State of Residence *</label>
                     <select
                       value={formData.state}
-                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                      onChange={(e) => {
+                        const nextState = e.target.value;
+                        const nextGroundAvailable = US_STATE_SHIPPING[nextState]?.groundAvailable !== false;
+                        setFormData({
+                          ...formData,
+                          state: nextState,
+                          transportMethod:
+                            !nextGroundAvailable && formData.transportMethod === 'ground-vip'
+                              ? 'flight-nanny'
+                              : formData.transportMethod,
+                        });
+                      }}
                       className="w-full px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
                     >
                       {Object.entries(US_STATE_SHIPPING).map(([code, data]) => (
@@ -476,36 +487,38 @@ function ReservationCheckoutInner() {
                     </div>
                   </div>
 
-                  <div
-                    onClick={() => setFormData({ ...formData, transportMethod: 'ground-vip' })}
-                    className={`p-4 rounded-xl border transition-all cursor-pointer ${
-                      formData.transportMethod === 'ground-vip'
-                        ? 'border-[#2D1B11] bg-[#FAF8F5] ring-2 ring-[#2D1B11]/20 shadow-xs'
-                        : 'border-[#E8DFD3] bg-white hover:border-[#8B4513]'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-white rounded-lg border border-[#E8DFD3]">
-                          <Home className="w-5 h-5 text-[#2D5A27]" />
+                  {US_STATE_SHIPPING[formData.state]?.groundAvailable !== false && (
+                    <div
+                      onClick={() => setFormData({ ...formData, transportMethod: 'ground-vip' })}
+                      className={`p-4 rounded-xl border transition-all cursor-pointer ${
+                        formData.transportMethod === 'ground-vip'
+                          ? 'border-[#2D1B11] bg-[#FAF8F5] ring-2 ring-[#2D1B11]/20 shadow-xs'
+                          : 'border-[#E8DFD3] bg-white hover:border-[#8B4513]'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="p-2.5 bg-white rounded-lg border border-[#E8DFD3]">
+                            <Home className="w-5 h-5 text-[#2D5A27]" />
+                          </div>
+                          <div>
+                            <h3 className="font-serif font-bold text-sm text-[#2D1B11]">
+                              Climate-Controlled Private Ground Transport
+                            </h3>
+                            <p className="text-xs text-[#5A493D]">
+                              Door-to-door delivery with rest stops every 3 hours and sanitization protocols.
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <h3 className="font-serif font-bold text-sm text-[#2D1B11]">
-                            Climate-Controlled Private Ground Transport
-                          </h3>
-                          <p className="text-xs text-[#5A493D]">
-                            Door-to-door delivery with rest stops every 3 hours and sanitization protocols.
-                          </p>
+                        <div className="text-right">
+                          <span className="font-serif font-bold text-sm text-[#2D1B11] tabular-nums">
+                            ${US_STATE_SHIPPING[formData.state]?.groundVipEst || 580}
+                          </span>
+                          <span className="block text-[10px] text-[#7A6A5E]">Doorstep Service</span>
                         </div>
-                      </div>
-                      <div className="text-right">
-                        <span className="font-serif font-bold text-sm text-[#2D1B11] tabular-nums">
-                          ${US_STATE_SHIPPING[formData.state]?.groundVipEst || 580}
-                        </span>
-                        <span className="block text-[10px] text-[#7A6A5E]">Doorstep Service</span>
                       </div>
                     </div>
-                  </div>
+                  )}
 
                   <div
                     onClick={() => setFormData({ ...formData, transportMethod: 'estate-pickup' })}
@@ -522,18 +535,18 @@ function ReservationCheckoutInner() {
                         </div>
                         <div>
                           <h3 className="font-serif font-bold text-sm text-[#2D1B11]">
-                            Direct Estate Pickup (Texas Hill Country or Ohio)
+                            Estate VIP Visit &amp; Pickup (Texas Hill Country or Ohio)
                           </h3>
                           <p className="text-xs text-[#5A493D]">
-                            Complimentary. Includes a 45-minute private estate tour, parent meet-and-greet, and handover ceremony.
+                            Includes a 45-minute private estate tour, parent meet-and-greet, and handover ceremony.
                           </p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <span className="font-serif font-bold text-sm text-[#2D5A27]">
-                          $0.00 (Free)
+                        <span className="font-serif font-bold text-sm text-[#2D1B11] tabular-nums">
+                          $150 - $250
                         </span>
-                        <span className="block text-[10px] text-[#7A6A5E]">Complimentary</span>
+                        <span className="block text-[10px] text-[#7A6A5E]">VIP Estate Handover</span>
                       </div>
                     </div>
                   </div>
@@ -564,10 +577,10 @@ function ReservationCheckoutInner() {
                   </div>
                   <div className="flex justify-between text-[#5A493D]">
                     <span>
-                      Transport ({formData.transportMethod === 'estate-pickup' ? 'Estate Pickup' : 'Certified Courier'}):
+                      Transport ({formData.transportMethod === 'estate-pickup' ? 'Estate VIP Pickup ($150–$250)' : 'Certified Courier'}):
                     </span>
                     <span className="font-medium text-[#2D1B11] tabular-nums">
-                      {shippingEstimate === 0 ? 'Complimentary' : `$${shippingEstimate.toLocaleString()}`}
+                      ${shippingEstimate.toLocaleString()}
                     </span>
                   </div>
                   <div className="border-t border-[#E8DFD3] pt-2 flex justify-between font-semibold text-sm text-[#2D1B11]">

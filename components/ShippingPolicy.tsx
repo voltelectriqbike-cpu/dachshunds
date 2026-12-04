@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { US_STATE_SHIPPING } from '@/lib/puppyData';
-import { Plane, ShieldCheck, Thermometer, Heart, Clock, CheckCircle2 } from 'lucide-react';
+import { LOCAL_SHIPPING_ORIGIN, US_STATE_SHIPPING } from '@/lib/puppyData';
+import { Plane, ShieldCheck, Thermometer, Heart, Clock, CheckCircle2, MapPin } from 'lucide-react';
 
 export default function ShippingPolicy() {
   const [selectedState, setSelectedState] = useState<string>('NY');
@@ -91,7 +91,7 @@ export default function ShippingPolicy() {
             <div className="pt-4 border-t border-[#F2ECE3] text-xs text-[#6B5A4E] space-y-1.5">
               <div className="flex items-center justify-between font-medium">
                 <span>Cost:</span>
-                <span className="text-[#2D5A27] font-bold">Complimentary ($0.00)</span>
+                <span className="text-[#2D1B11] font-bold tabular-nums">$150 - $250</span>
               </div>
               <div className="text-[11px] text-[#8B4513] flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Austin or Columbus Airport Meetup
@@ -111,12 +111,20 @@ export default function ShippingPolicy() {
                 Check Delivery to Your State
               </h3>
               <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
-                Select your home state to view estimated flight nanny transit durations, nearby airport hubs, and verified delivery costs.
+                We ship nationwide to all 50 US states directly from our local estate address. Select your state to view estimated transit durations, nearby airport hubs, and verified delivery rates.
               </p>
+
+              <div className="flex items-start gap-2 text-xs text-[#5A493D] bg-white/80 px-3.5 py-2.5 rounded-lg border border-[#E0D3C1]">
+                <MapPin className="w-4 h-4 text-[#8B4513] shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-semibold text-[#2D1B11] block">Ships Locally From:</span>
+                  <span>{LOCAL_SHIPPING_ORIGIN}</span>
+                </div>
+              </div>
 
               <div>
                 <label className="text-xs font-semibold text-[#2D1B11] block mb-1.5">
-                  Select Your US State:
+                  Select Your US State (All 50 States + D.C.):
                 </label>
                 <select
                   value={selectedState}
@@ -139,7 +147,7 @@ export default function ShippingPolicy() {
                     {activeShippingData.stateName} Delivery Estimate
                   </h4>
                   <div className="text-xs text-[#7A6A5E]">
-                    State Code: {activeShippingData.stateCode}
+                    Dispatched from {LOCAL_SHIPPING_ORIGIN} · {activeShippingData.stateCode}
                   </div>
                 </div>
                 <div className="text-right">
@@ -168,7 +176,9 @@ export default function ShippingPolicy() {
                 <div>
                   <span className="text-[#7A6A5E] block mb-0.5">VIP Ground Courier:</span>
                   <span className="font-semibold text-[#2D1B11] tabular-nums">
-                    ${activeShippingData.groundVipEst} (Door-to-door)
+                    {activeShippingData.groundAvailable === false
+                      ? 'In-Cabin Flight Nanny Only'
+                      : `$${activeShippingData.groundVipEst} (Door-to-door)`}
                   </span>
                 </div>
 
