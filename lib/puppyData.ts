@@ -770,3 +770,93 @@ export const US_STATE_SHIPPING: Record<string, StateShippingQuote> = {
     flightDurationEst: '3.0 - 3.5 hours in-cabin',
   },
 };
+
+export type FAQCategory = 'Health & IVDD' | 'Adoption & Pricing' | 'Shipping & Care';
+
+export interface FAQItem {
+  id: string;
+  category: FAQCategory;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FAQItem[] = [
+  {
+    id: 'faq-ivdd-health-testing',
+    category: 'Health & IVDD',
+    question: 'What genetic health screenings and IVDD tests do your Dachshund parents undergo?',
+    answer:
+      'Every Royal Crown Dachshund breeding parent completes comprehensive OFA and DNA screening before entering our program, including PRA-cord1 (Progressive Retinal Atrophy), CDDY/CDPA genetic risk markers for intervertebral disc disease (IVDD), OFA Patellas, OFA Cardiac evaluations, and annual CAER ophthalmologist eye exams. Every puppy comes with our written 10-year genetic health warranty.',
+  },
+  {
+    id: 'faq-akc-home-raised',
+    category: 'Adoption & Pricing',
+    question: 'Are your Miniature Dachshund puppies AKC registered and raised inside a home?',
+    answer:
+      'Yes. We are a USDA Class A Licensed (#74-A-1892) and AKC Bred with H.E.A.R.T. preservation breeder. Our puppies are whelped and raised inside our temperature-controlled residences at our 40-acre Texas Hill Country estate in Fredericksburg, TX and our Ohio Valley branch—never in outdoor kennels—and complete Early Neurological Stimulation (ENS) and Puppy Culture socialization.',
+  },
+  {
+    id: 'faq-pricing-deposit',
+    category: 'Adoption & Pricing',
+    question: 'How much are your Dachshund puppies for sale and how does the reservation deposit work?',
+    answer:
+      'Our AKC Dachshund puppies for sale typically range from $3,100 to $3,900 depending on coat variety (Smooth, Longhaired English Cream, or Wirehaired), coloration (such as Silver or Chocolate Dapple), and champion lineage. A $500 reservation deposit secures your chosen puppy or litter priority and applies 100% toward your total adoption fee, with 24-month transferability if your plans change.',
+  },
+  {
+    id: 'faq-nationwide-flight-nanny',
+    category: 'Shipping & Care',
+    question: 'How does nationwide in-cabin flight nanny delivery work across all 50 US states?',
+    answer:
+      'We ship safely to all 50 US states and Washington, D.C. directly from our local Texas estate (4820 Royal Crown Way, Fredericksburg, TX 78624) under a strict zero-cargo policy. A certified canine flight nanny carries your puppy in a padded Sherpa carrier inside the pressurized passenger cabin and hands your puppy directly to you at your destination airport terminal, or our Mercedes Sprinter ground courier delivers door-to-door across the contiguous US.',
+  },
+  {
+    id: 'faq-miniature-vs-standard',
+    category: 'Health & IVDD',
+    question: 'What is the size and adult weight difference between Miniature and Standard Dachshunds?',
+    answer:
+      'AKC Miniature Dachshunds mature to an adult weight of 8 to 11 pounds, making them ideal for apartments, city living, and in-cabin air travel. Standard Dachshunds mature between 16 and 32 pounds with a heavier bone structure. We breed champion-line Miniatures across Smooth, Longhaired, and Wirehaired coats as well as select Standard lines.',
+  },
+  {
+    id: 'faq-welcome-package',
+    category: 'Adoption & Pricing',
+    question: 'What is included with every Royal Crown Dachshund adoption package?',
+    answer:
+      'Each puppy arrives with AKC limited companion registration paperwork, our 10-year genetic health warranty, registered ISO microchip, age-appropriate DHPP vaccinations, parasite prevention records, an interstate veterinary health certificate, a maternal scent blanket from littermates, transition kibble, and lifetime concierge breeder support.',
+  },
+  {
+    id: 'faq-ivdd-prevention-home',
+    category: 'Health & IVDD',
+    question: 'How should new owners protect a Miniature Dachshund’s spine and prevent IVDD at home?',
+    answer:
+      'In addition to selective genetic breeding for strong toplines, everyday care makes a major difference: place low-incline foam or carpeted ramps beside sofas and beds so your Dachshund does not jump from heights, always support both chest and hindquarters horizontally when lifting, use a fitted step-in chest harness rather than a neck collar on walks, and maintain a healthy, lean adult weight.',
+  },
+  {
+    id: 'faq-video-visit-pickup',
+    category: 'Shipping & Care',
+    question: 'Can we meet our puppy on live video or schedule an Estate VIP Visit & Pickup?',
+    answer:
+      'Yes. We schedule live 4K video meet-and-greets before you finalize placement so you can observe your puppy’s coat, movement, and temperament alongside their dam and sire. Families wishing to travel in person may also schedule a private Estate VIP Visit & Pickup ($150 - $250) at our Fredericksburg, Texas headquarters or Wooster, Ohio estate.',
+  },
+  {
+    id: 'faq-pronunciation-origin',
+    category: 'Adoption & Pricing',
+    question: 'How do you pronounce Dachshund and what does the name mean?',
+    answer:
+      'In American English, Dachshund is pronounced "DAKS-hund" (first syllable like "box") or "DASH-hund". In German, "Dachs" means badger and "Hund" means hound—literally "badger dog"—which is why purebred Dachshunds (also nicknamed wiener dogs, sausage dogs, or doxies) were originally bred in Germany with brave, scent-driven hearts.',
+  },
+  {
+    id: 'faq-shedding-hypoallergenic',
+    category: 'Shipping & Care',
+    question: 'Do Miniature Dachshunds shed a lot or count as hypoallergenic?',
+    answer:
+      'While no Dachshund coat is 100% hypoallergenic, all three AKC varieties are light-to-moderate shedders. Wirehaired Dachshunds shed the least, Longhaired coats shed lightly in soft feathering that catches easily with twice-weekly brushing, and Smooth coats stay tidy with a weekly hound-glove wipe.',
+  },
+  {
+    id: 'faq-lifespan-care',
+    category: 'Health & IVDD',
+    question: 'How long do Miniature Dachshunds typically live?',
+    answer:
+      'Well-bred Miniature Dachshunds live an average of 12 to 16 years, with many reaching 17 or 18 years when paired from genetic health-screened parents, fed a lean joint-supportive diet, given regular dental care, and protected with sofa ramps and chest harnesses.',
+  },
+];
+

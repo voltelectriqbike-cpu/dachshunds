@@ -57,6 +57,7 @@ export default function AboutUs() {
               src="/images/estate.jpg"
               alt="Royal Crown Dachshund Estate in Texas Hill Country"
               fill
+              priority
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center"
               referrerPolicy="no-referrer"
@@ -134,7 +135,7 @@ export default function AboutUs() {
           </div>
           <Link
             href="/puppies"
-            className="px-6 py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs whitespace-nowrap transition-colors"
+            className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs whitespace-nowrap transition-colors"
           >
             Browse Available Litters
           </Link>

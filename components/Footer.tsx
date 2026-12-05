@@ -24,12 +24,17 @@ export default function Footer() {
                 className="w-12 h-12 rounded-xl object-cover border border-[#D4AF37]/40 shrink-0"
                 referrerPolicy="no-referrer"
               />
-              <h3 className="font-serif font-bold text-2xl text-white tracking-tight group-hover:text-[#D4AF37] transition-colors">
-                Royal Crown Dachshunds
-              </h3>
+              <div>
+                <h3 className="font-serif font-bold text-2xl text-white tracking-tight group-hover:text-[#D4AF37] transition-colors">
+                  Royal Crown Dachshunds
+                </h3>
+                <span className="block text-[11px] font-medium text-[#D4AF37] tracking-wide mt-0.5">
+                  AKC Dachshund Puppies for Sale Across All 50 States
+                </span>
+              </div>
             </Link>
             <p className="text-xs text-[#A8988B] leading-relaxed max-w-sm">
-              America&apos;s premier preservation Dachshund estate. Dedicated to sound spinal structure, gentle lap temperament, and ethical breeding standards backed by a 10-year genetic health guarantee.
+              America&apos;s premier preservation estate offering health-tested AKC Miniature and Standard Dachshund puppies for sale. Bred for sound spinal structure, gentle lap temperament, and backed by a 10-year genetic health guarantee.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4 text-xs text-[#E5D7C4]">
@@ -61,6 +66,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/puppies/near-me" className="hover:text-white transition-colors block">
+                  Puppies Near Me (50 States)
+                </Link>
+              </li>
+              <li>
                 <Link href="/adoption" className="hover:text-white transition-colors block">
                   Adoption Process
                 </Link>
@@ -76,6 +86,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guides" className="hover:text-white transition-colors block">
+                  Care &amp; Breed Guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-white transition-colors block">
+                  Breeder &amp; Adoption FAQ
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-white transition-colors block">
                   Contact &amp; Estate Visits
                 </Link>
@@ -88,40 +108,40 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Coats & Varieties (WooCommerce Category Links) */}
+          {/* Coats & Varieties (Dedicated SEO Silo Links) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="font-serif font-semibold text-sm text-white uppercase tracking-wider text-[11px]">
               Shop by Variety
             </h4>
             <ul className="space-y-2 text-[#A8988B]">
               <li>
-                <Link href="/puppies?coat=Smooth" className="hover:text-white transition-colors block">
+                <Link href="/coats/smooth-coat-dachshund" className="hover:text-white transition-colors block">
                   Smooth Coat (Shorthair)
                 </Link>
               </li>
               <li>
-                <Link href="/puppies?coat=Longhaired" className="hover:text-white transition-colors block">
+                <Link href="/coats/long-haired-dachshund" className="hover:text-white transition-colors block">
+                  Longhaired Miniatures
+                </Link>
+              </li>
+              <li>
+                <Link href="/coats/english-cream-dachshund" className="hover:text-white transition-colors block">
                   English Cream Longhaired
                 </Link>
               </li>
               <li>
-                <Link href="/puppies?coat=Wirehaired" className="hover:text-white transition-colors block">
+                <Link href="/coats/wirehaired-dachshund" className="hover:text-white transition-colors block">
                   Miniature Wirehaired
                 </Link>
               </li>
               <li>
-                <Link href="/puppies?color=Dapple+%2F+Piebald" className="hover:text-white transition-colors block">
+                <Link href="/coats/dapple-dachshund" className="hover:text-white transition-colors block">
                   Silver &amp; Chocolate Dapples
                 </Link>
               </li>
               <li>
-                <Link href="/puppies?color=Red" className="hover:text-white transition-colors block">
-                  Clear &amp; Shaded Reds
-                </Link>
-              </li>
-              <li>
-                <Link href="/puppies?size=Standard" className="hover:text-white transition-colors block">
-                  Standard &amp; Miniature
+                <Link href="/coats/piebald-dachshund" className="hover:text-white transition-colors block">
+                  Piebald &amp; Brindle Lines
                 </Link>
               </li>
             </ul>

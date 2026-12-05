@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: 'About Us & Estates | Royal Crown Dachshunds',
   description:
     'Discover 15 years of ethical Dachshund preservation breeding at our Texas Hill Country and Ohio Valley estates.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    url: '/about',
+  },
 };
 
 export default function AboutPage() {

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { PUPPIES_DATA, UPCOMING_LITTERS, US_STATE_SHIPPING } from '@/lib/puppyData';
 import {
   ShieldCheck,
@@ -19,18 +19,19 @@ import {
 } from 'lucide-react';
 
 export default function ReservationCheckout() {
-  const searchParams = useSearchParams();
-  return <ReservationCheckoutInner key={searchParams.toString()} />;
-}
-
-function ReservationCheckoutInner() {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const puppySlugParam = searchParams.get('puppy');
+  const litterParam = searchParams.get('litter');
   const typeParam = searchParams.get('type');
   const stateParam = searchParams.get('state');
 
   const initialMatchedPuppy = puppySlugParam
     ? PUPPIES_DATA.find((p) => (p.slug === puppySlugParam || p.id === puppySlugParam) && p.status === 'Available')
+    : undefined;
+  const initialMatchedLitter = litterParam
+    ? UPCOMING_LITTERS.find((l) => l.id === litterParam)
     : undefined;
 
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
@@ -40,8 +41,20 @@ function ReservationCheckoutInner() {
   const [selectedPuppyId, setSelectedPuppyId] = useState<string>(
     () => initialMatchedPuppy?.id || PUPPIES_DATA[0].id
   );
-  const [selectedLitterId, setSelectedLitterId] = useState<string>(UPCOMING_LITTERS[0].id);
+  const [selectedLitterId, setSelectedLitterId] = useState<string>(
+    () => initialMatchedLitter?.id || UPCOMING_LITTERS[0].id
+  );
   const [validationError, setValidationError] = useState<string | null>(null);
+
+  const syncReserveQuery = (updates: Record<string, string | null>) => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(updates).forEach(([k, v]) => {
+      if (!v) params.delete(k);
+      else params.set(k, v);
+    });
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
 
   const [formData, setFormData] = useState(() => ({
     fullName: '',
@@ -177,7 +190,10 @@ function ReservationCheckoutInner() {
                 <div className="grid grid-cols-2 gap-3 p-1.5 bg-[#F2ECE3] rounded-lg">
                   <button
                     type="button"
-                    onClick={() => setSelectionType('specific-puppy')}
+                    onClick={() => {
+                      setSelectionType('specific-puppy');
+                      syncReserveQuery({ type: null, litter: null, puppy: currentPuppy.slug });
+                    }}
                     className={`py-2 px-3 text-xs sm:text-sm font-semibold rounded-md transition-all cursor-pointer ${
                       selectionType === 'specific-puppy'
                         ? 'bg-white text-[#2D1B11] shadow-xs'
@@ -188,7 +204,10 @@ function ReservationCheckoutInner() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectionType('upcoming-litter')}
+                    onClick={() => {
+                      setSelectionType('upcoming-litter');
+                      syncReserveQuery({ type: 'waitlist', puppy: null, litter: currentLitter.id });
+                    }}
                     className={`py-2 px-3 text-xs sm:text-sm font-semibold rounded-md transition-all cursor-pointer ${
                       selectionType === 'upcoming-litter'
                         ? 'bg-white text-[#2D1B11] shadow-xs'
@@ -212,7 +231,12 @@ function ReservationCheckoutInner() {
                         return (
                           <div
                             key={p.id}
-                            onClick={() => isAvailable && setSelectedPuppyId(p.id)}
+                            onClick={() => {
+                              if (isAvailable) {
+                                setSelectedPuppyId(p.id);
+                                syncReserveQuery({ type: null, puppy: p.slug, litter: null });
+                              }
+                            }}
                             className={`p-3 rounded-xl border transition-all flex items-center gap-3.5 ${
                               isSelected
                                 ? 'border-[#2D1B11] bg-[#FAF8F5] ring-2 ring-[#2D1B11]/20 shadow-xs cursor-pointer'
@@ -226,6 +250,7 @@ function ReservationCheckoutInner() {
                                 src={p.image}
                                 alt={p.name}
                                 fill
+                                sizes="64px"
                                 className="object-cover"
                                 referrerPolicy="no-referrer"
                               />
@@ -264,7 +289,10 @@ function ReservationCheckoutInner() {
                         return (
                           <div
                             key={lit.id}
-                            onClick={() => setSelectedLitterId(lit.id)}
+                            onClick={() => {
+                              setSelectedLitterId(lit.id);
+                              syncReserveQuery({ type: 'waitlist', litter: lit.id, puppy: null });
+                            }}
                             className={`p-4 rounded-xl border transition-all cursor-pointer ${
                               isSelected
                                 ? 'border-[#2D1B11] bg-[#FAF8F5] ring-2 ring-[#2D1B11]/20 shadow-xs'
@@ -340,7 +368,7 @@ function ReservationCheckoutInner() {
                       placeholder="e.g. Sarah Jenkins"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      className="w-full px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     />
                   </div>
 
@@ -352,7 +380,7 @@ function ReservationCheckoutInner() {
                       placeholder="sarah@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     />
                   </div>
 
@@ -364,7 +392,7 @@ function ReservationCheckoutInner() {
                       placeholder="(512) 555-0192"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     />
                   </div>
 
@@ -384,7 +412,7 @@ function ReservationCheckoutInner() {
                               : formData.transportMethod,
                         });
                       }}
-                      className="w-full px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     >
                       {Object.entries(US_STATE_SHIPPING).map(([code, data]) => (
                         <option key={code} value={code}>
@@ -741,15 +769,16 @@ function ReservationCheckoutInner() {
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                   <button
+                    type="button"
                     onClick={() => window.print()}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-white border border-[#D8CEBE] hover:bg-[#F2ECE3] text-[#2D1B11] text-xs font-semibold rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full sm:w-auto min-h-[48px] px-5 py-2.5 bg-white border border-[#D8CEBE] hover:bg-[#F2ECE3] text-[#2D1B11] text-xs font-semibold rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Printer className="w-4 h-4" />
                     Print Reservation Voucher
                   </button>
                   <Link
                     href="/"
-                    className="w-full sm:w-auto px-6 py-2.5 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs font-semibold rounded-md shadow-xs transition-colors text-center"
+                    className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs font-semibold rounded-md shadow-xs transition-colors flex items-center justify-center text-center"
                   >
                     Return to Homepage
                   </Link>
@@ -760,11 +789,12 @@ function ReservationCheckoutInner() {
 
           {/* Footer Navigation */}
           {step < 5 && (
-            <div className="p-4 sm:p-6 bg-[#F5EFE6] border-t border-[#E8DFD3] flex items-center justify-between">
+            <div className="p-4 sm:p-6 bg-[#F5EFE6] border-t border-[#E8DFD3] flex items-center justify-between gap-3">
               {step > 1 ? (
                 <button
+                  type="button"
                   onClick={handleBack}
-                  className="px-4 py-2 text-xs font-semibold text-[#5A493D] hover:text-[#2D1B11] bg-white border border-[#D8CEBE] rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="min-h-[48px] px-4 py-2 text-xs font-semibold text-[#5A493D] hover:text-[#2D1B11] bg-white border border-[#D8CEBE] rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   Back
@@ -772,16 +802,17 @@ function ReservationCheckoutInner() {
               ) : (
                 <Link
                   href="/puppies"
-                  className="px-4 py-2 text-xs font-semibold text-[#5A493D] hover:text-[#2D1B11] bg-white border border-[#D8CEBE] rounded-md transition-colors"
+                  className="min-h-[48px] px-4 py-2 text-xs font-semibold text-[#5A493D] hover:text-[#2D1B11] bg-white border border-[#D8CEBE] rounded-md flex items-center justify-center transition-colors"
                 >
                   Back to Puppies
                 </Link>
               )}
 
               <button
+                type="button"
                 onClick={handleNext}
                 disabled={isSubmitting}
-                className="px-6 py-2.5 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs flex items-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[48px] px-6 py-2.5 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 {isSubmitting ? (
                   <span>Processing Deposit...</span>

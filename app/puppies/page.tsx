@@ -4,9 +4,15 @@ import PageBreadcrumb from '@/components/PageBreadcrumb';
 import PuppyCatalog from '@/components/PuppyCatalog';
 
 export const metadata: Metadata = {
-  title: 'Available Dachshund Puppies | Royal Crown Dachshunds',
+  title: 'Dachshund Puppies for Sale | Browse Available Puppies | Royal Crown Dachshunds',
   description:
-    'Browse AKC-registered miniature and standard Dachshund puppies available for adoption. Filter by smooth, longhaired, or wirehaired coats.',
+    'Browse AKC-registered miniature and standard Dachshund puppies for sale. Filter by smooth, longhaired, or wirehaired coats.',
+  alternates: {
+    canonical: '/puppies',
+  },
+  openGraph: {
+    url: '/puppies',
+  },
 };
 
 export default function PuppiesPage() {

@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: 'Contact & Estate Visits | Royal Crown Dachshunds',
   description:
     'Connect with our adoption specialists or schedule a private visit to our Texas Hill Country or Ohio Valley Dachshund estates.',
+  alternates: {
+    canonical: '/contact',
+  },
+  openGraph: {
+    url: '/contact',
+  },
 };
 
 export default function ContactPage() {

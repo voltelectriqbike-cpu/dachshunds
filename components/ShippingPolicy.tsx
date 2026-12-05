@@ -1,14 +1,24 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { LOCAL_SHIPPING_ORIGIN, US_STATE_SHIPPING } from '@/lib/puppyData';
 import { Plane, ShieldCheck, Thermometer, Heart, Clock, CheckCircle2, MapPin } from 'lucide-react';
 
 export default function ShippingPolicy() {
-  const [selectedState, setSelectedState] = useState<string>('NY');
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const stateParam = searchParams.get('state');
+  const selectedState = stateParam && US_STATE_SHIPPING[stateParam] ? stateParam : 'NY';
 
   const activeShippingData = US_STATE_SHIPPING[selectedState] || US_STATE_SHIPPING['TX'];
+
+  const handleStateChange = (nextState: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('state', nextState);
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
 
   return (
     <section id="shipping" className="py-12 sm:py-16 bg-[#FAF8F5] border-b border-[#E8DFD3]">
@@ -128,8 +138,8 @@ export default function ShippingPolicy() {
                 </label>
                 <select
                   value={selectedState}
-                  onChange={(e) => setSelectedState(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-white border border-[#D8CEBE] rounded-md text-sm font-medium text-[#2D1B11] focus:outline-none focus:border-[#8B4513]"
+                  onChange={(e) => handleStateChange(e.target.value)}
+                  className="w-full min-h-[48px] px-4 py-2.5 bg-white border border-[#D8CEBE] rounded-md text-sm font-medium text-[#2D1B11] focus:outline-none focus:border-[#8B4513]"
                 >
                   {Object.entries(US_STATE_SHIPPING).map(([code, item]) => (
                     <option key={code} value={code}>
@@ -193,7 +203,7 @@ export default function ShippingPolicy() {
               <div className="pt-2">
                 <Link
                   href={`/reserve?state=${activeShippingData.stateCode}`}
-                  className="block w-full py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors text-center"
+                  className="min-h-[48px] flex items-center justify-center w-full py-3 px-4 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors text-center"
                 >
                   Proceed with {activeShippingData.stateName} Flight Nanny Reservation
                 </Link>

@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { TESTIMONIALS } from '@/lib/puppyData';
-import { Star, ShieldCheck, Heart, Quote } from 'lucide-react';
+import { Star, ShieldCheck } from 'lucide-react';
 
 export default function Testimonials() {
   return (
@@ -18,7 +19,14 @@ export default function Testimonials() {
             Cherished Companions in Homes Across America
           </h2>
           <p className="text-sm sm:text-base text-[#5A493D] mt-3 leading-relaxed">
-            Read firsthand accounts from physicians, attorneys, military officers, and devoted dog parents who welcomed a Royal Crown Dachshund into their lives.
+            Read firsthand accounts from physicians, attorneys, military officers, and devoted dog parents who found their{' '}
+            <Link
+              href="/puppies"
+              className="text-[#2D1B11] font-medium underline underline-offset-4 hover:text-[#8B4513]"
+            >
+              AKC Dachshund puppies for sale
+            </Link>{' '}
+            at Royal Crown Dachshunds.
           </p>
         </div>
 

@@ -87,7 +87,7 @@ export default function ContactSection() {
                       placeholder="e.g. Johnathan Miller"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     />
                   </div>
 
@@ -99,7 +99,7 @@ export default function ContactSection() {
                       placeholder="johnathan@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     />
                   </div>
                 </div>
@@ -113,7 +113,7 @@ export default function ContactSection() {
                       placeholder="(800) 555-0199"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     />
                   </div>
 
@@ -122,7 +122,7 @@ export default function ContactSection() {
                     <select
                       value={formData.topic}
                       onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                      className="w-full min-h-[48px] px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                     >
                       <option>Available Puppy Inquiry</option>
                       <option>Schedule In-Person Estate Visit</option>
@@ -143,14 +143,14 @@ export default function ContactSection() {
                     placeholder="Tell us about the puppy coat, gender, or timing you desire..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                    className="w-full px-3.5 py-3 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-sm text-[#2D1B11]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[48px] py-3 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span>Submitting Message...</span>

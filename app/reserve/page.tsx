@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: 'Reserve a Puppy & Deposit Checkout | Royal Crown Dachshunds',
   description:
     'Complete your $500 reservation deposit for an available Dachshund puppy or join our priority waitlist for upcoming 2027 litters.',
+  alternates: {
+    canonical: '/reserve',
+  },
+  openGraph: {
+    url: '/reserve',
+  },
 };
 
 export default function ReservePage() {

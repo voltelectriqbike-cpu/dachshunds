@@ -1,11 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Puppy, PUPPIES_DATA } from '@/lib/puppyData';
 import PageBreadcrumb from '@/components/PageBreadcrumb';
-import { CheckCircle2, FileCheck, Stethoscope, ShieldCheck, ArrowLeft, Plane } from 'lucide-react';
+import { CheckCircle2, FileCheck, Stethoscope, ShieldCheck, ArrowLeft, Plane, Maximize2 } from 'lucide-react';
+
+const PuppyLightbox = dynamic(() => import('@/components/PuppyLightbox'), {
+  ssr: false,
+});
 
 interface PuppyDetailViewProps {
   puppy: Puppy;
@@ -14,6 +19,7 @@ interface PuppyDetailViewProps {
 export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'health' | 'lineage' | 'package'>('health');
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const isAvailable = puppy.status === 'Available';
   const displayImages = puppy.galleryImages?.length > 0 ? puppy.galleryImages : [puppy.image];
@@ -33,9 +39,9 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
         <div>
           <Link
             href="/puppies"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B4513] hover:text-[#2D1B11] transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[48px] text-xs sm:text-sm font-semibold text-[#8B4513] hover:text-[#2D1B11] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
             <span>Back to All Available Puppies</span>
           </Link>
         </div>
@@ -50,6 +56,8 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
                 alt={`${puppy.name} - ${puppy.coatType} ${puppy.colorPattern} Dachshund`}
                 fill
                 priority
+                fetchPriority="high"
+                quality={85}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
                 referrerPolicy="no-referrer"
@@ -57,15 +65,25 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
               <div className="absolute top-4 left-4 bg-[#FAF8F5]/95 backdrop-blur-sm px-3 py-1.5 rounded text-xs font-semibold text-[#2D1B11] border border-[#E0D3C1]">
                 {isAvailable ? 'Available for Adoption' : 'Reserved / Deposit Received'}
               </div>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={`Zoom ${puppy.name} photo`}
+                className="absolute bottom-3 right-3 min-w-[48px] min-h-[48px] px-3 rounded-lg bg-black/65 hover:bg-black/80 text-white text-xs font-semibold flex items-center justify-center gap-1.5 backdrop-blur-sm border border-white/20 cursor-pointer transition-colors"
+              >
+                <Maximize2 className="w-4 h-4" />
+                <span className="hidden sm:inline">Zoom</span>
+              </button>
             </div>
 
             {displayImages.length > 1 && (
-              <div className="flex gap-3">
+              <div className="flex gap-3 overflow-x-auto pb-1">
                 {displayImages.map((img, idx) => (
                   <button
+                    type="button"
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-24 h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                    className={`relative w-24 h-20 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
                       activeImageIndex === idx
                         ? 'border-[#8B4513] ring-2 ring-[#8B4513]/20'
                         : 'border-[#E8DFD3] opacity-75 hover:opacity-100'
@@ -75,6 +93,7 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
                       src={img}
                       alt={`${puppy.name} thumbnail ${idx + 1}`}
                       fill
+                      sizes="96px"
                       className="object-cover"
                       referrerPolicy="no-referrer"
                     />
@@ -150,18 +169,18 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
                 {isAvailable ? (
                   <Link
                     href={`/reserve?puppy=${puppy.slug}`}
-                    className="flex-1 py-3.5 px-6 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-sm font-semibold rounded-md shadow-sm transition-colors text-center"
+                    className="flex-1 min-h-[48px] py-3.5 px-6 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-sm font-semibold rounded-md shadow-sm transition-colors flex items-center justify-center text-center"
                   >
                     Reserve {puppy.name} Now ($500 Deposit)
                   </Link>
                 ) : (
-                  <span className="flex-1 py-3.5 px-6 bg-stone-200 text-stone-500 text-sm font-semibold rounded-md text-center cursor-not-allowed">
+                  <span className="flex-1 min-h-[48px] py-3.5 px-6 bg-stone-200 text-stone-500 text-sm font-semibold rounded-md flex items-center justify-center text-center cursor-not-allowed">
                     Currently Reserved
                   </span>
                 )}
                 <Link
                   href={`/contact?puppy=${encodeURIComponent(puppy.name)}`}
-                  className="py-3.5 px-5 bg-[#FAF8F5] hover:bg-[#F2ECE3] text-[#2D1B11] border border-[#D8CEBE] text-sm font-semibold rounded-md transition-colors text-center whitespace-nowrap"
+                  className="min-h-[48px] py-3.5 px-5 bg-[#FAF8F5] hover:bg-[#F2ECE3] text-[#2D1B11] border border-[#D8CEBE] text-sm font-semibold rounded-md transition-colors flex items-center justify-center text-center whitespace-nowrap"
                 >
                   Inquire About {puppy.name}
                 </Link>
@@ -191,8 +210,9 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
         <div className="bg-white rounded-2xl border border-[#E8DFD3] overflow-hidden">
           <div className="flex border-b border-[#E8DFD3] bg-[#F5EFE6] overflow-x-auto">
             <button
+              type="button"
               onClick={() => setActiveTab('health')}
-              className={`px-6 py-4 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
+              className={`min-h-[48px] px-6 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
                 activeTab === 'health'
                   ? 'border-[#2D1B11] text-[#2D1B11] bg-white'
                   : 'border-transparent text-[#6B5A4E] hover:text-[#2D1B11]'
@@ -201,8 +221,9 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
               Genetic &amp; Health Clearances
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab('lineage')}
-              className={`px-6 py-4 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
+              className={`min-h-[48px] px-6 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
                 activeTab === 'lineage'
                   ? 'border-[#2D1B11] text-[#2D1B11] bg-white'
                   : 'border-transparent text-[#6B5A4E] hover:text-[#2D1B11]'
@@ -211,8 +232,9 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
               Pedigree &amp; Lineage
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab('package')}
-              className={`px-6 py-4 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
+              className={`min-h-[48px] px-6 py-3.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer border-b-2 ${
                 activeTab === 'package'
                   ? 'border-[#2D1B11] text-[#2D1B11] bg-white'
                   : 'border-transparent text-[#6B5A4E] hover:text-[#2D1B11]'
@@ -372,6 +394,16 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
           </div>
         </div>
       </div>
+
+      {lightboxOpen && (
+        <PuppyLightbox
+          images={displayImages}
+          activeIndex={activeImageIndex}
+          puppyName={puppy.name}
+          onClose={() => setLightboxOpen(false)}
+          onSelectIndex={(idx) => setActiveImageIndex(idx)}
+        />
+      )}
     </div>
   );
 }

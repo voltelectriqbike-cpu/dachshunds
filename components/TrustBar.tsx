@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { ShieldCheck, Award, Plane, HeartHandshake } from 'lucide-react';
 
 export default function TrustBar() {
@@ -15,7 +16,16 @@ export default function TrustBar() {
               </span>
             </div>
             <p className="text-xs text-[#6B5A4E] leading-relaxed">
-              Class A License #74-A-1892 with regular unannounced state inspections.
+              Class A License #74-A-1892 inspected under{' '}
+              <a
+                href="https://www.aphis.usda.gov/aphis/ourfocus/animalwelfare"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 text-[#8B4513] hover:text-[#2D1B11]"
+              >
+                USDA Animal Care
+              </a>{' '}
+              welfare standards.
             </p>
           </div>
 
@@ -27,7 +37,16 @@ export default function TrustBar() {
               </span>
             </div>
             <p className="text-xs text-[#6B5A4E] leading-relaxed">
-              Written guarantee covering spinal (IVDD), PRA, and hereditary genetics.
+              Written guarantee backed by{' '}
+              <a
+                href="https://ofa.org/chic-programs/browse-by-breed/?breed=DH"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 text-[#8B4513] hover:text-[#2D1B11]"
+              >
+                OFA CHIC
+              </a>{' '}
+              spinal (IVDD) and PRA genetic screening.
             </p>
           </div>
 
@@ -39,7 +58,14 @@ export default function TrustBar() {
               </span>
             </div>
             <p className="text-xs text-[#6B5A4E] leading-relaxed">
-              Zero cargo hold policy. Hand-carried on lap inside passenger cabin.
+              Zero cargo hold policy with{' '}
+              <Link
+                href="/shipping"
+                className="underline underline-offset-2 text-[#8B4513] hover:text-[#2D1B11]"
+              >
+                50-state flight nanny delivery
+              </Link>{' '}
+              from Texas.
             </p>
           </div>
 
@@ -51,7 +77,16 @@ export default function TrustBar() {
               </span>
             </div>
             <p className="text-xs text-[#6B5A4E] leading-relaxed">
-              Health, Education, Accountability, Responsibility, and Tradition.
+              Verified{' '}
+              <a
+                href="https://www.akc.org/breeder-programs/akc-bred-with-heart-program/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 text-[#8B4513] hover:text-[#2D1B11]"
+              >
+                AKC Bred with H.E.A.R.T.
+              </a>{' '}
+              standards for ethical Dachshund puppies for sale.
             </p>
           </div>
         </div>

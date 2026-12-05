@@ -11,7 +11,7 @@ const COAT_CATEGORIES = [
     subtitle: 'Classic Shaded Red & Black/Tan',
     description: 'Velvety, low-maintenance coat with bold silhouette and classic German proportions.',
     image: '/images/hero.jpg',
-    href: '/puppies?coat=Smooth',
+    href: '/coats/smooth-coat-dachshund',
     count: PUPPIES_DATA.filter((p) => p.coatType === 'Smooth').length,
   },
   {
@@ -19,7 +19,7 @@ const COAT_CATEGORIES = [
     subtitle: 'Silky UK & European Bloodlines',
     description: 'Flowing feathering across ears and chest paired with serene, gentle temperaments.',
     image: '/images/longhair.jpg',
-    href: '/puppies?coat=Longhaired',
+    href: '/coats/english-cream-dachshund',
     count: PUPPIES_DATA.filter((p) => p.coatType === 'Longhaired').length,
   },
   {
@@ -27,7 +27,7 @@ const COAT_CATEGORIES = [
     subtitle: 'Distinguished Whiskers & Wild Boar',
     description: 'Charming, hardy companions featuring expressive eyebrows and protective dense coats.',
     image: '/images/wirehair.jpg',
-    href: '/puppies?coat=Wirehaired',
+    href: '/coats/wirehaired-dachshund',
     count: PUPPIES_DATA.filter((p) => p.coatType === 'Wirehaired').length,
   },
   {
@@ -35,7 +35,7 @@ const COAT_CATEGORIES = [
     subtitle: 'Marbled Silver & Patched Patterns',
     description: 'Ethically paired single-dapple genetics with zero compromise on vision or hearing.',
     image: '/images/dapple.jpg',
-    href: '/puppies?color=Dapple+%2F+Piebald',
+    href: '/coats/dapple-dachshund',
     count: PUPPIES_DATA.filter(
       (p) => p.colorPattern.includes('Dapple') || p.colorPattern.includes('Piebald')
     ).length,
@@ -56,17 +56,56 @@ export default function HomeShowcase() {
                 Curated Pedigree Collections · Texas &amp; Ohio Estates
               </div>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
-                Explore by Coat &amp; Lineage
+                Dachshund Puppies for Sale by Coat &amp; Lineage
               </h2>
               <p className="text-sm sm:text-base text-[#5A493D] mt-2 max-w-2xl">
-                Select a Dachshund variety below to browse currently available puppies raised inside our family estates.
+                Every puppy adheres to the official{' '}
+                <a
+                  href="https://www.akc.org/dog-breeds/dachshund/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B4513] font-medium underline underline-offset-4 hover:text-[#2D1B11]"
+                >
+                  AKC Dachshund Breed Standard
+                </a>{' '}
+                and{' '}
+                <a
+                  href="https://www.dachshundclubofamerica.org/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B4513] font-medium underline underline-offset-4 hover:text-[#2D1B11]"
+                >
+                  Dachshund Club of America
+                </a>{' '}
+                guidelines. Select a variety below to explore our{' '}
+                <Link
+                  href="/coats/english-cream-dachshund"
+                  className="text-[#2D1B11] font-medium underline underline-offset-4 hover:text-[#8B4513]"
+                >
+                  English Cream Longhaired
+                </Link>
+                ,{' '}
+                <Link
+                  href="/coats/long-haired-dachshund"
+                  className="text-[#2D1B11] font-medium underline underline-offset-4 hover:text-[#8B4513]"
+                >
+                  Mini Longhaired
+                </Link>
+                , and{' '}
+                <Link
+                  href="/coats/dapple-dachshund"
+                  className="text-[#2D1B11] font-medium underline underline-offset-4 hover:text-[#8B4513]"
+                >
+                  Silver Dapple
+                </Link>{' '}
+                litters.
               </p>
             </div>
             <Link
               href="/puppies"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#2D1B11] hover:text-[#8B4513] transition-colors whitespace-nowrap shrink-0"
             >
-              <span>Shop All Available Puppies</span>
+              <span>Shop All Dachshund Puppies for Sale</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -123,10 +162,24 @@ export default function HomeShowcase() {
                 Ready for Placement · Health Screened &amp; Microchipped
               </div>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
-                Featured Available Puppies
+                Featured Dachshund Puppies for Sale
               </h2>
               <p className="text-sm sm:text-base text-[#5A493D] mt-2 max-w-2xl">
-                A preview of our current companions ready to join loving homes across the United States. Click any puppy to view their full health dossier and pedigree.
+                Preview our current miniature and standard Dachshund puppies for sale ready for loving US homes. Review our{' '}
+                <Link
+                  href="/adoption"
+                  className="text-[#2D1B11] font-medium underline underline-offset-4 hover:text-[#8B4513]"
+                >
+                  5-step adoption process
+                </Link>{' '}
+                or secure your placement in our{' '}
+                <Link
+                  href="/reserve"
+                  className="text-[#2D1B11] font-medium underline underline-offset-4 hover:text-[#8B4513]"
+                >
+                  online reservation portal
+                </Link>
+                .
               </p>
             </div>
             <Link
@@ -242,10 +295,33 @@ export default function HomeShowcase() {
                 Why Families Trust Royal Crown Dachshunds
               </div>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2D1B11] text-balance">
-                Zero Kennels. Full Genetic Clarity. Lifetime Partnership.
+                Ethical Dachshund Puppies for Sale: Zero Kennels &amp; Full Genetic Clarity
               </h2>
               <p className="text-sm sm:text-base text-[#5A493D] leading-relaxed">
-                Every Royal Crown puppy is raised inside our home across 40 rolling acres in the Texas Hill Country and Ohio Valley. From Military Bio-Sensor neurological stimulation to nationwide in-cabin flight nanny delivery, we place healthy, serene companions with families coast to coast.
+                Every companion among our{' '}
+                <Link
+                  href="/puppies"
+                  className="text-[#2D1B11] font-semibold underline underline-offset-4 hover:text-[#8B4513]"
+                >
+                  available Dachshund puppies for sale
+                </Link>{' '}
+                is raised inside our home across 40 rolling acres in the Texas Hill Country and Ohio Valley. Parents pass{' '}
+                <a
+                  href="https://ofa.org/chic-programs/browse-by-breed/?breed=DH"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B4513] font-medium underline underline-offset-4 hover:text-[#2D1B11]"
+                >
+                  OFA Dachshund CHIC health clearances
+                </a>
+                , and puppies travel safely via our{' '}
+                <Link
+                  href="/shipping"
+                  className="text-[#2D1B11] font-semibold underline underline-offset-4 hover:text-[#8B4513]"
+                >
+                  50-state in-cabin flight nanny service
+                </Link>
+                .
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
@@ -270,22 +346,22 @@ export default function HomeShowcase() {
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  href="/about"
-                  className="px-5 py-2.5 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md transition-colors"
+                  href="/puppies/near-me"
+                  className="min-h-[48px] px-5 py-2.5 bg-[#2D1B11] hover:bg-[#4A2E1B] text-white text-xs sm:text-sm font-semibold rounded-md inline-flex items-center transition-colors"
                 >
-                  Read Our Story &amp; Standards
+                  Puppies Near Me (50 States)
+                </Link>
+                <Link
+                  href="/guides"
+                  className="min-h-[48px] px-5 py-2.5 bg-white hover:bg-[#F5EFE6] text-[#2D1B11] border border-[#D8CEBE] text-xs sm:text-sm font-semibold rounded-md inline-flex items-center transition-colors"
+                >
+                  Care &amp; IVDD Guides
                 </Link>
                 <Link
                   href="/shipping"
-                  className="px-5 py-2.5 bg-white hover:bg-[#F5EFE6] text-[#2D1B11] border border-[#D8CEBE] text-xs sm:text-sm font-semibold rounded-md transition-colors"
+                  className="min-h-[48px] px-4 py-2.5 text-xs sm:text-sm text-[#8B4513] hover:underline font-medium inline-flex items-center"
                 >
-                  Check State Delivery Rates
-                </Link>
-                <Link
-                  href="/contact"
-                  className="px-4 py-2.5 text-xs sm:text-sm text-[#8B4513] hover:underline font-medium"
-                >
-                  Schedule an Estate Visit →
+                  Check State Delivery Rates →
                 </Link>
               </div>
             </div>

@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -33,10 +32,10 @@ const SLIDES: SlideData[] = [
     puppyName: 'Oliver',
     puppySlug: 'oliver-mini-shaded-red',
     litter: 'Autumn Splendor Litter',
-    kicker: 'Premier American Dachshund Estate · Texas & Ohio',
-    title: 'Exceptional Dachshunds, Bred with Heritage & Heart.',
+    kicker: 'AKC Dachshund Puppies for Sale · Texas & Ohio Estates',
+    title: 'AKC Dachshund Puppies for Sale, Bred with Heritage & Heart.',
     description:
-      'Ethically raised miniature and standard Dachshunds bred for sound spinal structure, calm lap temperament, and long, joyful lives. Backed by our 10-year genetic health warranty.',
+      'Discover health-tested miniature and standard Dachshund puppies for sale across all 50 US states. Raised inside our home for sound spinal structure, calm lap temperament, and backed by a 10-year genetic health warranty.',
     highlightBadge: 'Miniature Shaded Red · 10-Week Wellness Certificate',
     trustPoints: [
       'USDA Class A Licensed #74-A-1892',
@@ -50,10 +49,10 @@ const SLIDES: SlideData[] = [
     puppyName: 'Seraphina',
     puppySlug: 'seraphina-mini-english-cream',
     litter: 'Royal Silk UK Lineage',
-    kicker: 'Rare British Pedigree Imports',
-    title: 'The Serene Elegance of English Cream Longhairs.',
+    kicker: 'Rare British Pedigree Dachshund Puppies for Sale',
+    title: 'English Cream Longhaired Dachshund Puppies for Sale.',
     description:
-      'Prized for angelic, flowing coats and sweet, purring temperaments. Every breeding parent is certified clear of PRA-cord1 and spinal CDDY/IVDD risk mutations.',
+      'Prized for angelic, flowing coats and sweet, gentle temperaments. Our English Cream Dachshund puppies for sale come from parents certified clear of PRA-cord1 and spinal CDDY/IVDD risk mutations.',
     highlightBadge: 'Pure English Cream · UK Bloodlines · Ready Soon',
     trustPoints: [
       'AKC Bred with H.E.A.R.T. Certified',
@@ -67,10 +66,10 @@ const SLIDES: SlideData[] = [
     puppyName: 'Jasper',
     puppySlug: 'jasper-mini-silver-dapple',
     litter: 'Constellation Heritage Litter',
-    kicker: 'Artisanal Coat Patterns & Ethical Genetics',
-    title: 'Striking Silver Dapples with Zero Genetic Compromise.',
+    kicker: 'Dapple Dachshund Puppies for Sale · Zero Genetic Compromise',
+    title: 'Silver Dapple Dachshund Puppies for Sale Nationwide.',
     description:
-      'Raised through the Puppy Culture protocol with early neurological stimulation (ENS). Striking marbled silver swirl coats paired with confident, playful family affection.',
+      'Raised through the Puppy Culture protocol with early neurological stimulation (ENS). Explore our Silver Dapple Dachshund puppies for sale with striking marbled coats and affectionate personalities.',
     highlightBadge: 'Silver Dapple Swirl · Hazel Eyes · Pre-Microchipped',
     trustPoints: [
       '100% Genetic Health Screened',
@@ -86,7 +85,7 @@ export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
-  const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const goToNextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
@@ -139,44 +138,50 @@ export default function Hero() {
   return (
     <section
       aria-label="Hero Showcase Slider"
-      className="relative w-full h-[calc(100vh-80px)] min-h-[560px] max-h-[820px] bg-[#1A1009] overflow-hidden select-none border-b border-[#3D281B]"
+      className="relative w-full min-h-[580px] sm:h-[calc(100vh-80px)] sm:max-h-[820px] bg-[#1A1009] overflow-hidden select-none border-b border-[#3D281B]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Full-Cover Slide Background Images with Smooth Cross-Fade */}
-      <AnimatePresence initial={false} mode="sync">
-        <motion.div
-          key={activeSlide.id}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 z-0"
-        >
-          <Image
-            src={activeSlide.image}
-            alt={activeSlide.title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center lg:object-[center_35%]"
-            referrerPolicy="no-referrer"
-          />
+      {/* Full-Cover Slide Background Images (Slide 1 renders immediately for instant LCP) */}
+      <div className="absolute inset-0 z-0">
+        {SLIDES.map((slide, idx) => {
+          const isActive = idx === currentSlide;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.title}
+                fill
+                priority={idx === 0}
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
+                quality={82}
+                sizes="100vw"
+                className="object-cover object-center lg:object-[center_35%]"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          );
+        })}
 
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/30 lg:from-black/85 lg:via-black/55 lg:to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
-        </motion.div>
-      </AnimatePresence>
+        <div className="absolute inset-0 z-20 bg-gradient-to-r from-black/90 via-black/65 to-black/30 lg:from-black/85 lg:via-black/55 lg:to-transparent" />
+        <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
+      </div>
 
       {/* Slide Content Layer */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between py-6 sm:py-8 lg:py-10">
+      <div className="relative z-30 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between py-6 sm:py-8 lg:py-10">
         {/* Top Slide Meta Bar */}
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-[#E5C158] bg-black/45 backdrop-blur-md px-3.5 py-1.5 rounded-md border border-white/10">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-[#E5C158] bg-black/45 backdrop-blur-md px-3.5 py-2 rounded-md border border-white/10">
             <span>{activeSlide.kicker}</span>
           </div>
 
-          <div className="flex items-center gap-2 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-md border border-white/10 text-white/90 text-xs shrink-0">
+          <div className="flex items-center gap-1 bg-black/45 backdrop-blur-md pl-3 pr-1 py-0.5 rounded-md border border-white/10 text-white/90 text-xs shrink-0">
             <span className="font-mono tabular-nums text-[#E5C158]">
               0{currentSlide + 1}
             </span>
@@ -185,78 +190,70 @@ export default function Hero() {
               0{SLIDES.length}
             </span>
             <button
+              type="button"
               onClick={() => setIsPaused(!isPaused)}
               aria-label={isPaused ? 'Play slide rotation' : 'Pause slide rotation'}
-              className="ml-2 p-1 hover:text-[#E5C158] transition-colors cursor-pointer"
+              className="min-w-[48px] min-h-[48px] flex items-center justify-center hover:text-[#E5C158] transition-colors cursor-pointer"
             >
-              {isPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+              {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
         {/* Center Editorial Headlines & CTAs */}
-        <div className="max-w-2xl lg:max-w-3xl my-auto space-y-4 sm:space-y-5">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSlide.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="space-y-4"
+        <div className="max-w-2xl lg:max-w-3xl my-auto py-4 space-y-4 sm:space-y-5">
+          <div className="space-y-4">
+            {/* Highlight Link */}
+            <Link
+              href={`/puppies/${activeSlide.puppySlug}`}
+              className="inline-flex items-center gap-1.5 min-h-[48px] sm:min-h-[36px] text-xs text-[#EFE6DC] bg-white/10 hover:bg-white/20 backdrop-blur-md px-3.5 py-2 sm:py-1.5 rounded-md border border-white/15 transition-colors"
             >
-              {/* Highlight Link */}
+              <Sparkles className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+              <span>Featured: {activeSlide.highlightBadge} →</span>
+            </Link>
+
+            {/* Main Headline */}
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-serif font-bold text-white leading-[1.12] text-balance drop-shadow-md">
+              {activeSlide.title}
+            </h1>
+
+            {/* Description */}
+            <p className="text-sm sm:text-base lg:text-lg text-[#E0D3C1] leading-relaxed max-w-2xl font-normal drop-shadow-xs">
+              {activeSlide.description}
+            </p>
+
+            {/* Trust Points */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/90 pt-1">
+              {activeSlide.trustPoints.map((point, idx) => (
+                <div key={idx} className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#4E9F3D] shrink-0" />
+                  <span>{point}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* CTAs with >=48px mobile touch target height */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <Link
-                href={`/puppies/${activeSlide.puppySlug}`}
-                className="inline-flex items-center gap-1.5 text-xs text-[#EFE6DC] bg-white/10 hover:bg-white/20 backdrop-blur-md px-3 py-1 rounded-md border border-white/15 transition-colors"
+                href="/puppies"
+                className="min-h-[48px] px-6 py-3 bg-[#E5C158] hover:bg-[#D4AF37] text-[#21130B] text-xs sm:text-sm font-bold rounded-md shadow-lg transition-all flex items-center justify-center text-center whitespace-nowrap"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#E5C158]" />
-                <span>Featured: {activeSlide.highlightBadge} →</span>
+                Browse Dachshund Puppies for Sale
               </Link>
-
-              {/* Main Headline */}
-              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-serif font-bold text-white leading-[1.12] text-balance drop-shadow-md">
-                {activeSlide.title}
-              </h1>
-
-              {/* Description */}
-              <p className="text-sm sm:text-base lg:text-lg text-[#E0D3C1] leading-relaxed max-w-2xl font-normal drop-shadow-xs">
-                {activeSlide.description}
-              </p>
-
-              {/* Trust Points */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/90 pt-1">
-                {activeSlide.trustPoints.map((point, idx) => (
-                  <div key={idx} className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#4E9F3D] shrink-0" />
-                    <span>{point}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* CTAs */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-3">
-                <Link
-                  href="/puppies"
-                  className="px-6 py-3 bg-[#E5C158] hover:bg-[#D4AF37] text-[#21130B] text-xs sm:text-sm font-bold rounded-md shadow-lg transition-all text-center whitespace-nowrap"
-                >
-                  View Available Puppies
-                </Link>
-                <Link
-                  href="/reserve"
-                  className="px-6 py-3 bg-black/50 hover:bg-black/70 text-white text-xs sm:text-sm font-semibold rounded-md border border-white/25 backdrop-blur-sm transition-colors text-center whitespace-nowrap"
-                >
-                  Reserve Puppy or Join Waitlist
-                </Link>
-                <Link
-                  href="/adoption"
-                  className="px-4 py-3 text-xs sm:text-sm text-[#EFE6DC] hover:text-white underline underline-offset-4 transition-colors text-center whitespace-nowrap"
-                >
-                  How Adoption Works →
-                </Link>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              <Link
+                href="/reserve"
+                className="min-h-[48px] px-6 py-3 bg-black/50 hover:bg-black/70 text-white text-xs sm:text-sm font-semibold rounded-md border border-white/25 backdrop-blur-sm transition-colors flex items-center justify-center text-center whitespace-nowrap"
+              >
+                Reserve Puppy or Join Waitlist
+              </Link>
+              <Link
+                href="/adoption"
+                className="min-h-[48px] px-4 py-3 text-xs sm:text-sm text-[#EFE6DC] hover:text-white underline underline-offset-4 transition-colors flex items-center justify-center text-center whitespace-nowrap"
+              >
+                How Adoption Works →
+              </Link>
+            </div>
+          </div>
         </div>
 
         {/* Bottom Slider Control Dock */}
@@ -266,9 +263,10 @@ export default function Hero() {
               const isActive = currentSlide === idx;
               return (
                 <button
+                  type="button"
                   key={slide.id}
                   onClick={() => goToSlide(idx)}
-                  className="flex-1 group text-left cursor-pointer focus:outline-none"
+                  className="flex-1 min-h-[48px] flex flex-col justify-center group text-left cursor-pointer focus:outline-none"
                   aria-label={`Go to slide ${idx + 1}: ${slide.puppyName}`}
                 >
                   <div className="h-1.5 w-full bg-white/20 rounded-full overflow-hidden">
@@ -300,18 +298,20 @@ export default function Hero() {
 
           <div className="flex items-center gap-2 self-end sm:self-auto">
             <button
+              type="button"
               onClick={goToPrevSlide}
               aria-label="Previous slide"
-              className="p-2 sm:p-2.5 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
             <button
+              type="button"
               onClick={goToNextSlide}
               aria-label="Next slide"
-              className="p-2 sm:p-2.5 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/20 backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>
