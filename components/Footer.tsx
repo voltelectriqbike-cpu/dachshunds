@@ -165,11 +165,11 @@ export default function Footer() {
               </p>
               <p>
                 <a
-                  href="mailto:concierge@royalcrowndachshunds.com"
+                  href="mailto:concierge@royalcrowndachshund.com"
                   className="text-white hover:text-[#D4AF37] transition-colors flex items-center gap-1.5"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  concierge@royalcrowndachshunds.com
+                  concierge@royalcrowndachshund.com
                 </a>
               </p>
               <div className="pt-2">

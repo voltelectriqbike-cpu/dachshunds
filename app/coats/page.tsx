@@ -17,6 +17,8 @@ const COAT_IMAGES: Record<string, string> = {
   'piebald-dachshund': '/images/dapple.jpg',
 };
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Dachshund Coat & Color Varieties | AKC Puppies for Sale',
   description:

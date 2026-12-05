@@ -3,17 +3,14 @@ import type { Metadata } from 'next';
 import PageBreadcrumb from '@/components/PageBreadcrumb';
 import ReservationCheckout from '@/components/ReservationCheckout';
 
-export const metadata: Metadata = {
-  title: 'Reserve a Puppy & Deposit Checkout | Royal Crown Dachshunds',
+import { buildPageMetadata } from '@/lib/seoMetadata';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Buy & Reserve a Mini Dachshund | $500 Deposit Today',
   description:
-    'Complete your $500 reservation deposit for an available Dachshund puppy or join our priority waitlist for upcoming 2027 litters.',
-  alternates: {
-    canonical: '/reserve',
-  },
-  openGraph: {
-    url: '/reserve',
-  },
-};
+    'Reserve an available AKC Dachshund puppy or join our priority waitlist with a $500 refundable deposit. Accepts Card, Chime, Apple Pay & Bank Transfer.',
+  canonicalPath: '/reserve',
+});
 
 export default function ReservePage() {
   return (

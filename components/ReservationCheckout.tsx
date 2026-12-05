@@ -10,6 +10,9 @@ import {
   CheckCircle2,
   Lock,
   CreditCard,
+  Smartphone,
+  Landmark,
+  Wallet,
   Plane,
   Home,
   ArrowRight,
@@ -17,6 +20,35 @@ import {
   Printer,
   AlertCircle,
 } from 'lucide-react';
+
+type PaymentMethod = 'credit-card' | 'chime' | 'apple-pay' | 'bank-transfer';
+
+const PAYMENT_METHODS: {
+  id: PaymentMethod;
+  label: string;
+  subtitle: string;
+}[] = [
+  {
+    id: 'credit-card',
+    label: 'Credit / Debit Card',
+    subtitle: 'Visa, Mastercard, Amex',
+  },
+  {
+    id: 'chime',
+    label: 'Chime',
+    subtitle: 'Instant Chime member transfer',
+  },
+  {
+    id: 'apple-pay',
+    label: 'Apple Pay',
+    subtitle: 'Fast mobile wallet request',
+  },
+  {
+    id: 'bank-transfer',
+    label: 'Bank Transfer',
+    subtitle: 'ACH or domestic bank wire',
+  },
+];
 
 export default function ReservationCheckout() {
   const router = useRouter();
@@ -72,6 +104,7 @@ export default function ReservationCheckout() {
     transportMethod: 'flight-nanny',
     preferredAirport: 'AUS (Austin-Bergstrom)',
     agreementAccepted: false,
+    paymentMethod: 'credit-card' as PaymentMethod,
     cardNumber: '•••• •••• •••• 4242',
     cardExpiry: '12/28',
     cardCvc: '882',
@@ -95,7 +128,7 @@ export default function ReservationCheckout() {
   const totalPuppyPrice = selectionType === 'specific-puppy' ? currentPuppy.price : 3400;
   const remainingBalance = totalPuppyPrice - depositAmount;
 
-  const handleNext = () => {
+  const handleNext = async () => {
     setValidationError(null);
     if (step === 2) {
       if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim()) {
@@ -109,12 +142,45 @@ export default function ReservationCheckout() {
         return;
       }
       setIsSubmitting(true);
-      setTimeout(() => {
-        setIsSubmitting(false);
-        const randomRef = 'RCD-2026-' + Math.floor(1000 + Math.random() * 9000);
-        setConfirmationId(randomRef);
+      try {
+        const response = await fetch('/api/reserve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            selectionType,
+            selectedPuppyId,
+            selectedLitterId,
+            fullName: formData.fullName,
+            email: formData.email,
+            phone: formData.phone,
+            state: formData.state,
+            housingType: formData.housingType,
+            experienceLevel: formData.experienceLevel,
+            hoursAlone: formData.hoursAlone,
+            transportMethod: formData.transportMethod,
+            paymentMethod: formData.paymentMethod,
+            agreementAccepted: formData.agreementAccepted,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          setValidationError(
+            result.error ||
+              'Unable to submit your reservation right now. Please contact concierge@royalcrowndachshund.com.'
+          );
+          return;
+        }
+        setConfirmationId(
+          result.confirmationId || 'RCD-2026-' + Math.floor(1000 + Math.random() * 9000)
+        );
         setStep(5);
-      }, 900);
+      } catch {
+        setValidationError(
+          'Network error while submitting reservation. Please try again or email concierge@royalcrowndachshund.com.'
+        );
+      } finally {
+        setIsSubmitting(false);
+      }
       return;
     }
     setStep((prev) => (prev < 5 ? ((prev + 1) as 1 | 2 | 3 | 4 | 5) : prev));
@@ -650,56 +716,109 @@ export default function ReservationCheckout() {
                   </label>
                 </div>
 
-                <div className="p-4 bg-white rounded-xl border border-[#E8DFD3] space-y-3">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#2D1B11]">
-                    <span className="flex items-center gap-1.5">
-                      <CreditCard className="w-4 h-4 text-[#8B4513]" />
-                      Credit Card or Debit Card
-                    </span>
+                <div className="p-4 sm:p-5 bg-white rounded-xl border border-[#E8DFD3] space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#2D1B11]">
+                    <span>Select Preferred Deposit Payment Method</span>
                     <span className="text-[#2D5A27] flex items-center gap-1 text-[11px]">
-                      <Lock className="w-3 h-3" /> 256-Bit SSL Encrypted
+                      <Lock className="w-3 h-3" /> Secure Reservation Request
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="col-span-2">
-                      <label className="text-[#6B5A4E] block mb-1">Name on Card</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Sarah Jenkins"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <label className="text-[#6B5A4E] block mb-1">Card Number</label>
-                      <input
-                        type="text"
-                        value={formData.cardNumber}
-                        onChange={(e) => setFormData({ ...formData, cardNumber: e.target.value })}
-                        className="w-full px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11] font-mono"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[#6B5A4E] block mb-1">Expires (MM/YY)</label>
-                      <input
-                        type="text"
-                        value={formData.cardExpiry}
-                        onChange={(e) => setFormData({ ...formData, cardExpiry: e.target.value })}
-                        className="w-full px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11] font-mono"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[#6B5A4E] block mb-1">Security Code (CVC)</label>
-                      <input
-                        type="text"
-                        value={formData.cardCvc}
-                        onChange={(e) => setFormData({ ...formData, cardCvc: e.target.value })}
-                        className="w-full px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11] font-mono"
-                      />
-                    </div>
+                  {/* 4 Payment Method Options */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {PAYMENT_METHODS.map((method) => {
+                      const isSelected = formData.paymentMethod === method.id;
+                      const IconComponent =
+                        method.id === 'credit-card'
+                          ? CreditCard
+                          : method.id === 'chime'
+                          ? Wallet
+                          : method.id === 'apple-pay'
+                          ? Smartphone
+                          : Landmark;
+
+                      return (
+                        <button
+                          key={method.id}
+                          type="button"
+                          onClick={() =>
+                            setFormData({ ...formData, paymentMethod: method.id })
+                          }
+                          aria-pressed={isSelected}
+                          className={`min-h-[56px] p-3.5 rounded-xl border text-left flex items-center gap-3 transition-all cursor-pointer ${
+                            isSelected
+                              ? 'border-[#2D1B11] bg-[#FAF8F5] ring-2 ring-[#2D1B11]/20 shadow-xs'
+                              : 'border-[#E8DFD3] bg-white hover:border-[#8B4513]'
+                          }`}
+                        >
+                          <div className="p-2 rounded-lg bg-[#F5EFE6] border border-[#E8DFD3] shrink-0">
+                            <IconComponent className="w-4 h-4 text-[#8B4513]" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-xs font-serif font-bold text-[#2D1B11]">
+                              {method.label}
+                            </div>
+                            <div className="text-[11px] text-[#7A6A5E] truncate">
+                              {method.subtitle}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
+
+                  {formData.paymentMethod === 'credit-card' ? (
+                    <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-[#F2ECE3]">
+                      <div className="col-span-2">
+                        <label className="text-[#6B5A4E] block mb-1">Name on Card</label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Sarah Jenkins"
+                          value={formData.fullName}
+                          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                          className="w-full min-h-[48px] px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11]"
+                        />
+                      </div>
+                      <div className="col-span-2">
+                        <label className="text-[#6B5A4E] block mb-1">Card Number</label>
+                        <input
+                          type="text"
+                          value={formData.cardNumber}
+                          onChange={(e) => setFormData({ ...formData, cardNumber: e.target.value })}
+                          className="w-full min-h-[48px] px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11] font-mono"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[#6B5A4E] block mb-1">Expires (MM/YY)</label>
+                        <input
+                          type="text"
+                          value={formData.cardExpiry}
+                          onChange={(e) => setFormData({ ...formData, cardExpiry: e.target.value })}
+                          className="w-full min-h-[48px] px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11] font-mono"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[#6B5A4E] block mb-1">Security Code (CVC)</label>
+                        <input
+                          type="text"
+                          value={formData.cardCvc}
+                          onChange={(e) => setFormData({ ...formData, cardCvc: e.target.value })}
+                          className="w-full min-h-[48px] px-3 py-2 bg-white border border-[#D8CEBE] rounded-md focus:border-[#8B4513] focus:outline-none text-[#2D1B11] font-mono"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-4 bg-[#FAF8F5] border border-[#E8DFD3] rounded-lg text-xs text-[#4A3B32] space-y-1.5">
+                      <div className="font-semibold text-[#2D1B11]">
+                        {PAYMENT_METHODS.find((m) => m.id === formData.paymentMethod)?.label} Selected — No Payment Details Needed Here
+                      </div>
+                      <p className="text-[11px] text-[#6B5A4E] leading-relaxed">
+                        Submit your reservation request below without entering account or payment credentials. Our adoption concierge will email direct{' '}
+                        {PAYMENT_METHODS.find((m) => m.id === formData.paymentMethod)?.label} deposit instructions from{' '}
+                        <span className="font-medium text-[#2D1B11]">concierge@royalcrowndachshund.com</span> once your puppy hold is confirmed.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -753,7 +872,13 @@ export default function ReservationCheckout() {
                     </span>
                   </div>
                   <div className="flex justify-between text-[#6B5A4E]">
-                    <span>Deposit Amount Paid:</span>
+                    <span>Payment Method:</span>
+                    <span className="font-medium text-[#2D1B11]">
+                      {PAYMENT_METHODS.find((m) => m.id === formData.paymentMethod)?.label || 'Credit / Debit Card'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-[#6B5A4E]">
+                    <span>Reservation Deposit:</span>
                     <span className="font-bold text-[#2D5A27] tabular-nums">$500.00 USD</span>
                   </div>
                   <div className="flex justify-between text-[#6B5A4E]">

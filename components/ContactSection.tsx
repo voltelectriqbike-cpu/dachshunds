@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Mail, Phone, Clock, MapPin, CheckCircle2, Send } from 'lucide-react';
+import { Mail, Phone, Clock, MapPin, CheckCircle2, Send, AlertCircle } from 'lucide-react';
 
 export default function ContactSection() {
   const searchParams = useSearchParams();
@@ -10,6 +10,7 @@ export default function ContactSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
@@ -20,13 +21,35 @@ export default function ContactSection() {
       : '',
   }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setSubmitError(
+          result.error ||
+            'Unable to send your message right now. Please email concierge@royalcrowndachshund.com.'
+        );
+        return;
+      }
+
       setSubmitted(true);
-    }, 800);
+    } catch {
+      setSubmitError(
+        'Network error while sending message. Please try again or email concierge@royalcrowndachshund.com.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -78,6 +101,12 @@ export default function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+                {submitError && (
+                  <div className="p-3.5 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-xs text-red-800">
+                    <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="font-semibold text-[#2D1B11] block mb-1">Your Full Name *</label>
@@ -191,10 +220,10 @@ export default function ContactSection() {
                   <div>
                     <span className="text-[#7A6A5E] block">Adoption Inquiries:</span>
                     <a
-                      href="mailto:concierge@royalcrowndachshunds.com"
+                      href="mailto:concierge@royalcrowndachshund.com"
                       className="font-semibold text-[#2D1B11] hover:underline"
                     >
-                      concierge@royalcrowndachshunds.com
+                      concierge@royalcrowndachshund.com
                     </a>
                   </div>
                 </div>

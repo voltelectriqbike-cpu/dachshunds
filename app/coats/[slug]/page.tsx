@@ -6,12 +6,20 @@ import { ArrowRight, Check, ShieldCheck, BookOpen } from 'lucide-react';
 import PageBreadcrumb from '@/components/PageBreadcrumb';
 import { COAT_SILO_PAGES, GUIDE_ARTICLES } from '@/lib/seoData';
 import { PUPPIES_DATA, type Puppy } from '@/lib/puppyData';
+import { buildPageMetadata } from '@/lib/seoMetadata';
+import {
+  generateBreadcrumbSchema,
+  generateCollectionSchema,
+  generateFaqSchema,
+  wrapSchemaGraph,
+} from '@/lib/schemaGenerator';
+import JsonLd from '@/components/JsonLd';
+
+export const revalidate = 3600;
 
 interface CoatSiloPageProps {
   params: Promise<{ slug: string }>;
 }
-
-const siteUrl = process.env.APP_URL || 'https://royalcrowndachshunds.com';
 
 const COAT_IMAGE_MAP: Record<string, string> = {
   'long-haired-dachshund': '/images/longhair.jpg',
@@ -50,26 +58,22 @@ export async function generateMetadata({
   const silo = COAT_SILO_PAGES.find((c) => c.slug === slug);
 
   if (!silo) {
-    return {
+    return buildPageMetadata({
       title: 'Coat Variety Not Found | Royal Crown Dachshunds',
-    };
+      description: 'Explore AKC Smooth, Longhaired, Wirehaired & Dapple Dachshund puppies for sale.',
+      canonicalPath: '/coats',
+    });
   }
 
   const coverImage = COAT_IMAGE_MAP[silo.slug] || '/images/hero.jpg';
 
-  return {
+  return buildPageMetadata({
     title: silo.titleTag,
     description: silo.metaDescription,
-    alternates: {
-      canonical: `/coats/${silo.slug}`,
-    },
-    openGraph: {
-      url: `/coats/${silo.slug}`,
-      title: silo.titleTag,
-      description: silo.metaDescription,
-      images: [{ url: coverImage, alt: silo.h1 }],
-    },
-  };
+    canonicalPath: `/coats/${silo.slug}`,
+    image: coverImage,
+    imageAlt: silo.h1,
+  });
 }
 
 export default async function CoatSiloDetailPage({ params }: CoatSiloPageProps) {
@@ -90,52 +94,37 @@ export default async function CoatSiloDetailPage({ params }: CoatSiloPageProps) 
   );
   const siblingCoats = COAT_SILO_PAGES.filter((c) => c.slug !== silo.slug);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'CollectionPage',
-        name: silo.h1,
-        url: `${siteUrl}/coats/${silo.slug}`,
-        description: silo.metaDescription,
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: matchingPuppies.length,
-          itemListElement: matchingPuppies.map((puppy, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            url: `${siteUrl}/puppies/${puppy.slug}`,
-            name: `${puppy.name} — ${puppy.size} ${puppy.coatType} ${puppy.colorPattern} Dachshund`,
-          })),
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Coat Varieties',
-            item: `${siteUrl}/coats`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: silo.h1,
-            item: `${siteUrl}/coats/${silo.slug}`,
-          },
-        ],
-      },
-    ],
-  };
+  const coatFaqs = [
+    {
+      question: `Are your ${silo.coatFilter || 'specialty pattern'} Dachshund puppies genetically tested for IVDD and PRA?`,
+      answer:
+        'Yes. Every sire and dam undergoes OFA Cardiac, Patella, CAER Eye, PRA-cord1, and spinal CDDY/IVDD screening prior to pairing, and every puppy includes a written 10-year hereditary health warranty.',
+    },
+    {
+      question: `Can I reserve a ${silo.coatFilter || 'specialty pattern'} Dachshund puppy for delivery outside Texas or Ohio?`,
+      answer:
+        'Yes. We deliver nationwide to all 50 US states via our zero-cargo In-Cabin Flight Nanny service or private ground transport, alongside Estate VIP Pickup ($150 - $250) in Fredericksburg, TX and Wooster, OH.',
+    },
+  ];
+
+  const jsonLd = wrapSchemaGraph([
+    generateCollectionSchema({
+      name: silo.h1,
+      description: silo.metaDescription,
+      path: `/coats/${silo.slug}`,
+      puppies: matchingPuppies,
+    }),
+    generateFaqSchema(coatFaqs),
+    generateBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Coat Varieties', path: '/coats' },
+      { name: silo.h1, path: `/coats/${silo.slug}` },
+    ]),
+  ]);
 
   return (
     <div className="bg-[#FAF8F5]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <PageBreadcrumb
         items={[
           { label: 'Coat Varieties', href: '/coats' },
@@ -360,6 +349,27 @@ export default async function CoatSiloDetailPage({ params }: CoatSiloPageProps) 
                   </Link>
                   .
                 </p>
+              </div>
+            </div>
+
+            <div className="space-y-4 pt-2">
+              <h2 className="text-2xl font-serif font-bold text-[#2D1B11]">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-3">
+                {coatFaqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="bg-white rounded-xl border border-[#E8DFD3] p-5 space-y-1.5"
+                  >
+                    <h3 className="font-serif font-bold text-base text-[#2D1B11]">
+                      {faq.question}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#5A493D] leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

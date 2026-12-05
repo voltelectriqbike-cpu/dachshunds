@@ -2,17 +2,16 @@ import type { Metadata } from 'next';
 import PageBreadcrumb from '@/components/PageBreadcrumb';
 import AdoptionProcess from '@/components/AdoptionProcess';
 
-export const metadata: Metadata = {
-  title: 'Adoption Process & Upcoming Litters | Royal Crown Dachshunds',
+import { buildPageMetadata } from '@/lib/seoMetadata';
+
+export const revalidate = 3600;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Dachshund Adoption & 2027 Litters | Reserve Today',
   description:
-    'Learn our 5-step adoption process, Puppy Culture enrichment, welcome kit, and view upcoming 2027 planned Dachshund litters.',
-  alternates: {
-    canonical: '/adoption',
-  },
-  openGraph: {
-    url: '/adoption',
-  },
-};
+    'Review our 5-step AKC Dachshund adoption process, Puppy Culture socialization, 10-year health warranty, and reserve upcoming 2027 planned litters.',
+  canonicalPath: '/adoption',
+});
 
 export default function AdoptionPage() {
   return (

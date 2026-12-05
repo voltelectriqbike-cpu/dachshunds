@@ -6,6 +6,8 @@ import { GUIDE_ARTICLES, COAT_SILO_PAGES } from '@/lib/seoData';
 
 const siteUrl = process.env.APP_URL || 'https://royalcrowndachshunds.com';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Dachshund Care, Health & Breed Guides | Royal Crown',
   description:

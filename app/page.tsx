@@ -8,6 +8,8 @@ const HomeShowcase = dynamic(() => import('@/components/HomeShowcase'));
 const Testimonials = dynamic(() => import('@/components/Testimonials'));
 const FAQSection = dynamic(() => import('@/components/FAQSection'));
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',

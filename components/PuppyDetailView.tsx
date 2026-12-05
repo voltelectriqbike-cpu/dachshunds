@@ -77,28 +77,45 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
             </div>
 
             {displayImages.length > 1 && (
-              <div className="flex gap-3 overflow-x-auto pb-1">
-                {displayImages.map((img, idx) => (
-                  <button
-                    type="button"
-                    key={idx}
-                    onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-24 h-20 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
-                      activeImageIndex === idx
-                        ? 'border-[#8B4513] ring-2 ring-[#8B4513]/20'
-                        : 'border-[#E8DFD3] opacity-75 hover:opacity-100'
-                    }`}
-                  >
-                    <Image
-                      src={img}
-                      alt={`${puppy.name} thumbnail ${idx + 1}`}
-                      fill
-                      sizes="96px"
-                      className="object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  </button>
-                ))}
+              <div className="space-y-2">
+                <div className="text-xs font-medium text-[#6B5A4E]">
+                  Puppy Gallery ({displayImages.length} Backgrounds of {puppy.name})
+                </div>
+                <div className="flex gap-3 overflow-x-auto pb-1">
+                  {displayImages.map((img, idx) => (
+                    <button
+                      type="button"
+                      key={idx}
+                      onClick={() => setActiveImageIndex(idx)}
+                      aria-label={
+                        idx === 0
+                          ? `View ${puppy.name} primary portrait`
+                          : `View ${puppy.name} alternate background gallery photo`
+                      }
+                      className={`group/thumb relative w-28 h-20 shrink-0 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                        activeImageIndex === idx
+                          ? 'border-[#8B4513] ring-2 ring-[#8B4513]/20'
+                          : 'border-[#E8DFD3] opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <Image
+                        src={img}
+                        alt={
+                          idx === 0
+                            ? `${puppy.name} primary portrait`
+                            : `${puppy.name} in alternate background`
+                        }
+                        fill
+                        sizes="112px"
+                        className="object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                      <span className="absolute inset-x-0 bottom-0 bg-black/60 text-white text-[10px] font-medium py-0.5 text-center">
+                        {idx === 0 ? 'Portrait' : 'Gallery View'}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -391,6 +408,49 @@ export default function PuppyDetailView({ puppy }: PuppyDetailViewProps) {
                 </div>
               </Link>
             ))}
+          </div>
+
+          {/* Cross-Silo Resource & Internal Linking Engine */}
+          <div className="bg-[#F5EFE6] border border-[#E0D3C1] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-2xl">
+              <div className="text-xs font-semibold tracking-wider text-[#8B4513]">
+                Breeder Resources &amp; Lineage Hubs
+              </div>
+              <h2 className="text-xl font-serif font-bold text-[#2D1B11]">
+                Explore {puppy.coatType} Lineage &amp; 50-State Care Guides
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5A493D]">
+                Compare {puppy.colorPattern} breed traits, verify IVDD spinal care harnesses and ramps, or calculate delivery rates to your home state.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={
+                  puppy.colorPattern.includes('Dapple')
+                    ? '/coats/dapple-dachshund'
+                    : puppy.colorPattern === 'English Cream'
+                    ? '/coats/english-cream-dachshund'
+                    : puppy.coatType === 'Wirehaired'
+                    ? '/coats/wirehaired-dachshund'
+                    : '/coats/smooth-coat-dachshund'
+                }
+                className="min-h-[48px] px-4 py-2.5 bg-white hover:bg-[#FAF8F5] border border-[#D8CEBE] rounded-md text-xs font-semibold text-[#2D1B11] inline-flex items-center transition-colors"
+              >
+                {puppy.coatType} Coat Silo →
+              </Link>
+              <Link
+                href="/puppies/near-me"
+                className="min-h-[48px] px-4 py-2.5 bg-white hover:bg-[#FAF8F5] border border-[#D8CEBE] rounded-md text-xs font-semibold text-[#2D1B11] inline-flex items-center transition-colors"
+              >
+                Puppies Near Me (50 States) →
+              </Link>
+              <Link
+                href="/guides/dachshund-ivdd-health-care-accessories"
+                className="min-h-[48px] px-4 py-2.5 bg-[#2D1B11] hover:bg-[#4A2E1B] rounded-md text-xs font-semibold text-white inline-flex items-center transition-colors"
+              >
+                IVDD &amp; Spinal Care Guide
+              </Link>
+            </div>
           </div>
         </div>
       </div>

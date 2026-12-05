@@ -11,6 +11,8 @@ interface GuideDetailPageProps {
 
 const siteUrl = process.env.APP_URL || 'https://royalcrowndachshunds.com';
 
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   return GUIDE_ARTICLES.map((article) => ({
     slug: article.slug,

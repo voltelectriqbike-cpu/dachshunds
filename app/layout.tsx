@@ -129,7 +129,7 @@ export default function RootLayout({
         description:
           'Premier USDA-licensed and AKC Bred with H.E.A.R.T. breeder offering health-tested Miniature and Standard Dachshund puppies for sale from our Texas Hill Country and Ohio Valley estates.',
         telephone: '+1-800-555-3694',
-        email: 'concierge@royalcrowndachshunds.com',
+        email: 'concierge@royalcrowndachshund.com',
         priceRange: '$$$$',
         address: {
           '@type': 'PostalAddress',

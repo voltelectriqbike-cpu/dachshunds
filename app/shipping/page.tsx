@@ -3,17 +3,16 @@ import type { Metadata } from 'next';
 import PageBreadcrumb from '@/components/PageBreadcrumb';
 import ShippingPolicy from '@/components/ShippingPolicy';
 
-export const metadata: Metadata = {
-  title: 'Safe Transport & Flight Nanny Delivery | Royal Crown Dachshunds',
+import { buildPageMetadata } from '@/lib/seoMetadata';
+
+export const revalidate = 3600;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: '50-State Dachshund Delivery | In-Cabin Flight Nanny',
   description:
-    'In-cabin Flight Nanny delivery across all 50 US states, climate-controlled ground courier, and state shipping rate estimator.',
-  alternates: {
-    canonical: '/shipping',
-  },
-  openGraph: {
-    url: '/shipping',
-  },
-};
+    'Check live puppy delivery rates for all 50 US states. Safe in-cabin Flight Nanny, ground courier, or TX/OH Estate VIP Pickup ($150–$250).',
+  canonicalPath: '/shipping',
+});
 
 export default function ShippingPage() {
   return (

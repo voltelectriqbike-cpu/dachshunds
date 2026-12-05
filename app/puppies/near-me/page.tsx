@@ -12,6 +12,8 @@ import { COAT_SILO_PAGES } from '@/lib/seoData';
 
 const siteUrl = process.env.APP_URL || 'https://royalcrowndachshunds.com';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Dachshund Puppies for Sale Near Me | All 50 US States',
   description:

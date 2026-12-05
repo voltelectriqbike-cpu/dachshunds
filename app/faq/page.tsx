@@ -2,39 +2,40 @@ import type { Metadata } from 'next';
 import PageBreadcrumb from '@/components/PageBreadcrumb';
 import FAQSection from '@/components/FAQSection';
 import { FAQ_ITEMS } from '@/lib/puppyData';
+import { buildPageMetadata } from '@/lib/seoMetadata';
+import {
+  generateBreadcrumbSchema,
+  generateFaqSchema,
+  wrapSchemaGraph,
+} from '@/lib/schemaGenerator';
+import JsonLd from '@/components/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Dachshund Breeder FAQ | Health, Pricing & 50-State Delivery | Royal Crown Dachshunds',
+export const revalidate = 3600;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Dachshund Breeder FAQ | Health, Cost & Delivery',
   description:
-    'Answers on AKC Miniature Dachshund pricing, IVDD & PRA genetic screening, 10-year health warranty, and nationwide in-cabin flight nanny puppy delivery.',
-  alternates: {
-    canonical: '/faq',
-  },
-  openGraph: {
-    url: '/faq',
-  },
-};
+    'Answers on miniature Dachshund pricing, IVDD & PRA screening, 10-year warranty, shedding, lifespan, and 50-state flight nanny puppy delivery.',
+  canonicalPath: '/faq',
+});
 
 export default function FAQPage() {
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
+  const jsonLd = wrapSchemaGraph([
+    generateFaqSchema(
+      FAQ_ITEMS.map((item) => ({
+        question: item.question,
+        answer: item.answer,
+      }))
+    ),
+    generateBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Frequently Asked Questions', path: '/faq' },
+    ]),
+  ]);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <PageBreadcrumb items={[{ label: 'Frequently Asked Questions' }]} />
       <FAQSection />
     </>
